@@ -164,7 +164,7 @@ export async function ToolPage({
         </ol>
       </nav>
 
-      <header className="mb-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-2.5 sm:mb-6 sm:gap-y-3">
+      <header className="tool-masthead mb-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-2.5 sm:mb-6 sm:gap-y-3">
         <div className="flex min-w-0 items-start gap-3.5">
           <CategoryMark id={category} size="lg" className="mt-0.5 max-sm:hidden" />
           <div className="min-w-0">

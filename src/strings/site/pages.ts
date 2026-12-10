@@ -11,9 +11,12 @@ export const s = defineStrings('site/pages', {
   homeTitle: (name: string, tagline: string) => `${name}: ${tagline}`,
   homeHeading: (tagline: string) => `${tagline}.`,
   homeStats: (tools: number, categories: number) =>
-    `${pluralize(tools, 'free tool')} · ${categories} categories · 0 uploads · 0 ads`,
+    `${pluralize(tools, 'free tool')} · ${categories} categories`,
   homeLead: (name: string, tools: number) =>
     `${tools} private browser tools for PDFs, images, audio, video, code, data, design and text. Every ${name} tool runs locally on your device — works offline, with zero uploads, no accounts, no ads and no cookies.`,
+  localWorkbench: 'Browser workspace',
+  workbenchIntro: 'Edit, convert and organise files on your device.',
+  quickActions: 'Quick actions',
   browseByCategory: 'Browse by category',
   browseAllTools: (tools: number) => `Browse all ${tools} tools`,
   popularTools: 'Popular tools',

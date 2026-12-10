@@ -118,7 +118,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
         </ol>
       </nav>
 
-      <header className="mb-6 flex items-start gap-4">
+      <header className="collection-cover mb-6 flex items-start gap-4">
         <CategoryMark id={id} size="lg" />
         <div className="min-w-0">
           <p className="label-caps">{s.categoryCounts(primary.length, presets.length)}</p>

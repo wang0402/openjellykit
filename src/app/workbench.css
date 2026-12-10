@@ -1,0 +1,295 @@
+/* The desktop index becomes a scrollable shelf; tools retain the full work area. */
+.category-index-label {
+  display: none;
+}
+.workbench,
+.workbench-index {
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.4vw, 2.25rem);
+}
+.workbench {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: start;
+  padding-top: clamp(1rem, 2vw, 1.75rem);
+}
+.workbench-cover {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 25rem;
+  padding: clamp(1.5rem, 2.5vw, 2.75rem);
+  border-radius: 1.25rem 1.25rem 3.5rem 1.25rem;
+  background: #002fa7;
+  color: white;
+}
+.workbench-cover::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  background: url('/art/paper-fold.webp') right bottom / auto 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, #000 42%);
+}
+.cover-type {
+  max-width: 76%;
+}
+.cover-kicker,
+.cover-stats,
+.category-index-label {
+  font: 600 0.69rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.cover-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.cover-kicker::before {
+  content: '';
+  width: 1.3rem;
+  height: 2px;
+  background: currentColor;
+}
+.workbench-cover h1 {
+  max-width: 7.8ch;
+  margin: 1.25rem 0 1rem;
+  font-size: clamp(3.4rem, 4.7vw, 5.25rem);
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+}
+.cover-description {
+  max-width: 19ch;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.cover-stats {
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: 1rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 3px;
+  background: #092683;
+  font-size: 0.62rem;
+  letter-spacing: 0.035em;
+}
+.workbench-entry {
+  min-width: 0;
+  padding-top: 1.55rem;
+}
+.workbench [data-hero-card] {
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--line);
+}
+.workbench [data-drop-well] {
+  background: var(--accent-soft);
+  background-image: radial-gradient(var(--accent-line) 0.65px, transparent 0.8px);
+  background-size: 14px 14px;
+  border-width: 1px;
+  border-radius: 0.7rem;
+}
+.workbench [data-drop-well] > div.relative {
+  padding-block: 1.25rem;
+}
+.workbench-index {
+  padding-top: 1.75rem;
+}
+.workbench-actions {
+  margin-bottom: 2.5rem;
+}
+.workbench-index h2 {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+.workbench-shortcut {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.55rem;
+  align-items: center;
+  min-width: 0;
+  min-height: 3.65rem;
+  padding: 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.55rem;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.workbench-shortcut > svg {
+  color: var(--accent-text);
+}
+.workbench-shortcut:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.workbench-shortcut:active {
+  transform: translateY(1px);
+}
+.workbench-shortcut .cat-tint {
+  width: 2rem;
+  height: 2rem;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+@media (min-width: 52rem) {
+  .workbench {
+    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+  }
+  .workbench-cover {
+    align-self: stretch;
+    max-height: 31rem;
+  }
+}
+@media (min-width: 72rem) {
+  body:has(.workbench) {
+    --rail-width: clamp(10rem, 13.5vw, 13rem);
+  }
+  body:has(.workbench) .category-index {
+    position: sticky;
+    top: 3.5rem;
+    float: left;
+    width: var(--rail-width);
+    height: calc(100dvh - 3.5rem);
+    overflow-y: auto;
+    padding: 2.2rem 0.75rem 1rem;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+  }
+  body:has(.workbench) .category-index-label {
+    display: block;
+    margin: 0 0.65rem 1.25rem;
+    color: var(--ink-faint);
+  }
+  body:has(.workbench) .category-index ul {
+    display: grid;
+    overflow: visible;
+    gap: 0.15rem;
+    padding: 0;
+    mask: none;
+  }
+  body:has(.workbench) .cat-chip {
+    height: 2.6rem;
+    gap: 0.8rem;
+    border-radius: 0.35rem;
+  }
+  body:has(.workbench) .cat-chip:hover {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  body:has(.workbench) main,
+  body:has(.workbench) footer {
+    margin-left: var(--rail-width);
+  }
+}
+@media (max-width: 51.99rem) {
+  .workbench {
+    gap: 0.7rem;
+  }
+  .workbench-cover {
+    min-height: 0;
+    padding: 1.25rem;
+    border-radius: 0.9rem 0.9rem 2rem 0.9rem;
+  }
+  .workbench-cover::before {
+    max-width: 57%;
+    background-size: auto 100%;
+    background-position: right bottom;
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 55%) 42%, black 80%);
+  }
+  .workbench-cover h1 {
+    max-width: 10ch;
+    margin: 0.65rem 0;
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
+  }
+  .cover-description {
+    max-width: 23ch;
+    font-size: 0.85rem;
+  }
+  .cover-stats {
+    margin-top: 0.75rem;
+    font-size: 0.55rem;
+  }
+  .workbench [data-drop-well] > div.relative {
+    padding-block: 0.8rem;
+  }
+  .shortcut-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 24rem) {
+  .workbench-shortcut {
+    grid-template-columns: 1fr auto;
+  }
+  .workbench-shortcut .cat-tint {
+    display: none;
+  }
+}
+@media print {
+  body:has(.workbench) .category-index {
+    display: none;
+  }
+  body:has(.workbench) main {
+    margin: 0;
+  }
+}
+.cover-foot {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.cover-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.8rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 3px;
+  background: #092683;
+  color: white;
+  font: 600 0.65rem var(--font-mono);
+}
+.cover-source:hover {
+  background: white;
+  color: #002fa7;
+}
+/* The full-size launcher has room for two rows of file families above its well. */
+@media (min-width: 52rem) {
+  .workbench-entry {
+    padding-top: 2.75rem;
+  }
+  .workbench-entry div:has(> [data-kind-tab]) {
+    height: 2.7rem;
+    flex-wrap: wrap-reverse;
+    align-content: flex-start;
+    gap: 0.1rem 0.2rem;
+  }
+  .workbench-entry .kind-tab {
+    height: 1.2rem;
+    padding-inline: 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    transform: none;
+  }
+}

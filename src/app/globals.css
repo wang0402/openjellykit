@@ -41,7 +41,7 @@
 
   /*
    * The neutrals are paper, not screen grey: a trace of warmth (hue 90) under
-   * ink that stays blue-black, so the teal reads as the one colour on the page.
+   * ink that stays blue-black, so the ultramarine accent stands apart from the page.
    * Only hue and chroma differ from a plain grey; the lightness steps, and so
    * every contrast figure, are what they would be without it.
    */
@@ -57,11 +57,11 @@
   --ink-soft: oklch(0.4 0.02 255);
   --ink-faint: oklch(0.5 0.02 255);
 
-  --accent: oklch(0.5 0.095 187);
-  --accent-strong: oklch(0.43 0.085 187);
-  --accent-soft: oklch(0.955 0.028 187);
-  --accent-line: oklch(0.8 0.07 187);
-  --accent-text: oklch(0.42 0.09 187);
+  --accent: #002fa7;
+  --accent-strong: #00257f;
+  --accent-soft: #edf1ff;
+  --accent-line: #9aaedf;
+  --accent-text: #00298f;
   --on-accent: oklch(1 0 0);
 
   --ok: oklch(0.47 0.12 152);
@@ -117,12 +117,12 @@
   --ink-soft: oklch(0.8 0.012 250);
   --ink-faint: oklch(0.68 0.016 250);
 
-  --accent: oklch(0.78 0.12 187);
-  --accent-strong: oklch(0.85 0.11 187);
-  --accent-soft: oklch(0.275 0.04 187);
-  --accent-line: oklch(0.43 0.07 187);
-  --accent-text: oklch(0.82 0.11 187);
-  --on-accent: oklch(0.17 0.03 190);
+  --accent: #a5baff;
+  --accent-strong: #c5d2ff;
+  --accent-soft: #1b2746;
+  --accent-line: #566caa;
+  --accent-text: #c2d2ff;
+  --on-accent: #0e1731;
 
   --ok: oklch(0.8 0.14 152);
   --ok-soft: oklch(0.27 0.05 152);
@@ -1043,11 +1043,11 @@ html[data-pins='2'] [data-pins-slot]:not([data-ready]) {
     --ink-soft: oklch(0.4 0.02 255);
     --ink-faint: oklch(0.5 0.02 255);
 
-    --accent: oklch(0.5 0.095 187);
-    --accent-strong: oklch(0.43 0.085 187);
-    --accent-soft: oklch(0.955 0.028 187);
-    --accent-line: oklch(0.8 0.07 187);
-    --accent-text: oklch(0.42 0.09 187);
+    --accent: #002fa7;
+    --accent-strong: #00257f;
+    --accent-soft: #edf1ff;
+    --accent-line: #9aaedf;
+    --accent-text: #00298f;
     --on-accent: oklch(1 0 0);
 
     --ok: oklch(0.47 0.12 152);
@@ -1103,4 +1103,45 @@ html[data-pins='2'] [data-pins-slot]:not([data-ready]) {
   [data-tool] thead {
     display: table-header-group;
   }
+}
+
+/* Directory and tool pages keep the working surface clear beneath a shared masthead. */
+.collection-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  border-radius: 0.85rem 0.85rem 2.5rem 0.85rem;
+  background: #002fa7;
+}
+.collection-cover::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 65%;
+  opacity: 0.27;
+  background: repeating-linear-gradient(115deg, transparent 0 1rem, #a1baff 1rem calc(1rem + 1px));
+  mask-image: linear-gradient(to right, transparent, black);
+}
+.collection-cover h1 {
+  color: white;
+  letter-spacing: -0.05em;
+}
+.collection-cover p {
+  color: #ecf1ff;
+}
+.collection-cover .cat-tint {
+  background: #eff3ff;
+  color: #002fa7;
+}
+.tool-masthead {
+  padding: 1rem 0 1.25rem;
+  border-block: 1px solid var(--line-strong);
+}
+.tool-masthead h1 {
+  letter-spacing: -0.045em;
+}
+.tool-masthead .cat-tint {
+  color: var(--accent-text);
+  background: var(--accent-soft);
 }

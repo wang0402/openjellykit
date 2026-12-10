@@ -1,3 +1,4 @@
+import './workbench.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { categories, categoryHues } from '@/content/categories';
@@ -72,34 +73,6 @@ function repositoryName(repoUrl: string): string {
 
 const INLINE_LINK =
   'inline-flex min-h-6 items-center gap-1 text-[13px] font-medium text-accent-text hover:underline';
-
-/**
- * The line under the hero that says the whole site can be read: one small key, under the lead
- * and not over the card, so the place to drop a file stays where it was on every screen. Its
- * words never break; on a 320 px phone it is set a size smaller to stay on one line, and on
- * anything narrower still its parts fall to a second line rather than push the page sideways.
- */
-function OpenSourceLine({ repoUrl }: { repoUrl: string }) {
-  return (
-    <p className="mt-5 flex justify-center">
-      <a
-        href={repoUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex min-h-9 press flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-full border border-line-strong bg-surface py-1 pr-3 pl-2.5 text-[13px] font-medium whitespace-nowrap text-ink shadow-lift inset-shadow-lit hover:border-accent-line hover:bg-accent-soft max-[22.5rem]:gap-x-1.5 max-[22.5rem]:text-xs pointer-coarse:min-h-11"
-      >
-        <GitHubMark className="size-4 shrink-0" />
-        <span>{s.heroOpenSourceBefore}</span>
-        <span className="rounded-sm border border-line bg-canvas px-1.5 font-mono text-2xs tracking-wide text-ink-soft group-hover:border-accent-line group-hover:bg-surface">
-          {s.heroOpenSourceLicense}
-        </span>
-        <span className="text-ink-soft">{s.heroOpenSourceAfter}</span>
-        <ArrowUpRight className="-ml-0.5 size-3.5 shrink-0 text-accent-text" />
-        <span className="sr-only">{s.opensInNewTab}</span>
-      </a>
-    </p>
-  );
-}
 
 /**
  * The open-source section: what is public and why that matters here on one side, and on the
@@ -269,31 +242,38 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-x-clip border-b border-line">
-        <div aria-hidden="true" className="bench-grid pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto max-w-[52rem] px-4 pt-6 pb-9 sm:px-6 sm:pt-12 sm:pb-14">
-          {/* The name line says what the site is; the drop target under it is what to do. */}
-          <div className="text-center">
-            {/* Set tighter on a phone, where at full spacing its last figure falls to a line of its own. */}
-            <p className="label-caps tabular max-sm:tracking-[0.02em]">
-              {s.homeStats(total, categories.length)}
-            </p>
-            <h1 className="mx-auto mt-3 max-w-2xl text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.03em] text-balance text-ink sm:text-[2.625rem]">
-              {s.homeHeading(siteConfig.tagline)}
-            </h1>
+      <section className="workbench">
+        <div className="workbench-cover">
+          <div className="cover-type">
+            <p className="cover-kicker">{s.localWorkbench}</p>
+            <h1>{s.homeHeading(siteConfig.tagline)}</h1>
+            <p className="cover-description">{s.workbenchIntro}</p>
           </div>
-          <div className="mt-10 sm:mt-12">
-            <HomeHero toolCount={total} />
+          <div className="cover-foot">
+            <p className="cover-stats">{s.homeStats(total, categories.length)}</p>
+            {siteConfig.repoUrl ? (
+              <a
+                href={siteConfig.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cover-source"
+              >
+                <GitHubMark aria-hidden="true" className="size-4" />
+                <span className="sr-only">
+                  {s.heroOpenSourceBefore} {s.heroOpenSourceLicense} {s.heroOpenSourceAfter}
+                </span>
+                <span aria-hidden="true">{s.heroOpenSourceLicense}</span>
+              </a>
+            ) : null}
           </div>
-          <p className="mx-auto mt-6 max-w-xl text-center text-[15px] leading-relaxed text-ink-soft sm:text-base">
-            {s.homeLead(siteConfig.name, total)}
-          </p>
-          {siteConfig.repoUrl ? <OpenSourceLine repoUrl={siteConfig.repoUrl} /> : null}
+        </div>
+        <div className="workbench-entry">
+          <HomeHero toolCount={total} />
         </div>
       </section>
 
       {/* Steps back while a file is held over the window: the hero is where it goes. */}
-      <div className="mx-auto max-w-[84rem] px-4 pt-10 transition-opacity duration-(--motion-short) sm:px-6 dragging:opacity-40">
+      <div className="workbench-index mx-auto max-w-[84rem] px-4 pt-10 transition-opacity duration-(--motion-short) sm:px-6 dragging:opacity-40">
         <HomePins
           hues={categoryHues}
           favoritesIcon={<Star aria-hidden="true" />}
@@ -304,6 +284,19 @@ export default function HomePage() {
             recent: pinnedStrings.recent,
           }}
         />
+
+        <section aria-label={s.quickActions} className="workbench-actions">
+          <h2>{s.quickActions}</h2>
+          <div className="shortcut-grid">
+            {popular.slice(0, 4).map((tool) => (
+              <Link key={toolPath(tool)} href={toolPath(tool)} className="workbench-shortcut">
+                <CategoryMark id={tool.category} size="sm" />
+                <span>{tool.title}</span>
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/*
           The sections are named in words, not by pointing at their headings with
@@ -405,6 +398,9 @@ export default function HomePage() {
           </Link>
         </section>
 
+        <p className="mt-10 max-w-3xl text-sm text-ink-soft">
+          {s.homeLead(siteConfig.name, total)}
+        </p>
         {siteConfig.repoUrl ? <OpenSource repoUrl={siteConfig.repoUrl} /> : null}
 
         <CategoryJobs />

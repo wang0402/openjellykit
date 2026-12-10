@@ -75,7 +75,10 @@ export function CategoryNav({
   }, [current]);
 
   return (
-    <nav aria-label={label} className="border-b border-line bg-canvas">
+    <nav aria-label={label} className="category-index border-b border-line bg-canvas">
+      <p className="category-index-label hidden" aria-hidden="true">
+        {label}
+      </p>
       <ul
         ref={strip}
         data-more-start={more.start || undefined}

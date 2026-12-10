@@ -87,6 +87,7 @@ export function exportTree(extra = {}) {
     'icon-192.png': 'png',
     'icon-512.png': 'png',
     'apple-touch-icon.png': 'png',
+    'art/paper-fold.webp': 'webp',
     [chunk('app.css')]: 'body{}',
     '_next/static/media/font.woff2': 'font',
     [chunk('framework.js')]: 'f'.repeat(4000),

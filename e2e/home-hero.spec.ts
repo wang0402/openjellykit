@@ -274,6 +274,18 @@ test.describe('at rest', () => {
     if (!isMobile) expect(shown.map((tab) => tab.name)).toContain('Code');
   });
 
+  test('a quick action opens its working tool on desktop and phone', async ({ page, isMobile }) => {
+    await open(page, isMobile);
+    const actions = page.getByRole('region', { name: 'Quick actions' });
+    const links = actions.getByRole('link');
+    await expect(links).toHaveCount(4);
+    await links.filter({ hasText: 'JSON Formatter' }).click();
+    await expect(page).toHaveURL(/\/code\/json-formatter\/$/);
+    await toolReady(page);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('JSON Formatter');
+    await expectNoSidewaysScroll(page, 'tool reached from a quick action');
+  });
+
   test('below it: every category, the popular tools, and what the site can do', async ({
     page,
     isMobile,

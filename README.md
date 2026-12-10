@@ -1,8 +1,8 @@
-# Open Jellykit
+# Klein-blue browser workbench
 
-**Open Jellykit** is the open-source codebase behind [Open Jellykit](https://www.openjellykit.com): a static website of 800+ small browser tools for PDFs, images, audio, video, code, data, text, design, calculators, security, business, social, and files.
+This is a local-first browser workbench built on [Open Jellykit](https://github.com/OpenJellyKit/openjellykit). The Klein-blue interface pairs a file launcher with a category index and direct shortcuts. Files are processed by the original browser tools.
 
-Every tool runs 100% on your device in the browser—no uploads, no accounts, and no server runtime.
+Use Node.js 24 and pnpm 11. Run `pnpm install --frozen-lockfile` and `pnpm dev` for development. To preview the production export, run `pnpm build` and `pnpm serve --port 4173`, then open [localhost:4173](http://localhost:4173).
 
 ## Highlights
 

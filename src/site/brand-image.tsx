@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { siteConfig } from '@/site.config';
 import { s } from '@/strings/site/pages';
 
-const TEAL = '#0b7c78';
+const KLEIN_BLUE = '#002fa7';
 
 /**
  * The site mark as a PNG at any size, for touch icons and the web manifest.
@@ -29,7 +29,7 @@ export function iconResponse(
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: edgeToEdge ? TEAL : 'transparent',
+        background: edgeToEdge ? KLEIN_BLUE : 'transparent',
       }}
     >
       <div
@@ -37,15 +37,15 @@ export function iconResponse(
           width: tile,
           height: tile,
           borderRadius: radius,
-          background: TEAL,
+          background: KLEIN_BLUE,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
         }}
       >
-        <svg width={glyph} height={glyph} viewBox="5 6.5 14 13">
+        <svg width={glyph} height={glyph} viewBox="4 3 16 18">
           <path
-            d="M7.25 9h9.5M7.25 9v3.75a4.75 4.75 0 0 0 9.5 0V9"
+            d="M6 8.5 12 5l6 3.5-6 3.5z M6 12l6 3.5 6-3.5 M6 15.5l6 3.5 6-3.5"
             fill="none"
             stroke="#fff"
             strokeWidth="1.9"
@@ -83,15 +83,15 @@ export function socialCardResponse(stats: { tools: number; categories: number })
             width: 64,
             height: 64,
             borderRadius: 18,
-            background: '#2cc9bc',
+            background: '#afc4ff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <svg width="40" height="40" viewBox="5 6.5 14 13">
+          <svg width="40" height="40" viewBox="4 3 16 18">
             <path
-              d="M7.25 9h9.5M7.25 9v3.75a4.75 4.75 0 0 0 9.5 0V9"
+              d="M6 8.5 12 5l6 3.5-6 3.5z M6 12l6 3.5 6-3.5 M6 15.5l6 3.5 6-3.5"
               fill="none"
               stroke="#0f1217"
               strokeWidth="1.9"
@@ -120,7 +120,7 @@ export function socialCardResponse(stats: { tools: number; categories: number })
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 14, fontSize: 24, color: '#2cc9bc' }}>
+      <div style={{ display: 'flex', gap: 14, fontSize: 24, color: '#afc4ff' }}>
         <div
           style={{
             display: 'flex',
