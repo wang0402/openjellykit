@@ -223,3 +223,20 @@ test.describe('search that always answers', () => {
     watch.assertClean('searching');
   });
 });
+
+test('Chinese searches reach localized tools from home and from the command palette', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const home = page.getByRole('combobox');
+  await home.fill('图片压缩');
+  await expect(homeList(page).getByRole('option').first()).toContainText('压缩图片');
+  await home.press('Enter');
+  await expect(page).toHaveURL(/\/image\/image-compressor\/$/);
+  await page.getByRole('banner').locator('[data-palette-trigger]').click();
+  const dialog = page.getByRole('dialog', { name: 'Search tools' });
+  await dialog.getByRole('combobox').fill('视频封面');
+  await expect(dialog.getByRole('option').first()).toContainText('YouTube视频封面');
+  await dialog.getByRole('combobox').press('Enter');
+  await expect(page).toHaveURL(/\/social\/youtube-thumbnail-image\/$/);
+});
