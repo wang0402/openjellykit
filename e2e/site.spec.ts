@@ -191,7 +191,7 @@ test.describe('tool pages', () => {
   test('show related tools, how it works and questions', async ({ page }) => {
     await page.goto('/code/json-formatter/');
     const related = page.getByRole('complementary', { name: 'Related tools' });
-    await expect(related.getByRole('link', { name: /CSV to JSON Converter/ })).toBeVisible();
+    await expect(related.locator('a[href="/data/csv-json-converter/"]')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();
     const question = page.getByText('Will large numbers be changed?');
     await question.click();
@@ -250,7 +250,10 @@ test.describe('search', () => {
     await search.press('ArrowDown');
     const second = await optionTitle(options.nth(1));
     await search.press('Enter');
-    await expect(page.locator('h1')).toHaveText(second);
+    await expect(page).toHaveTitle(new RegExp(second));
+    await expect(page.locator('h1')).toHaveText(
+      allTools().find((tool) => '/' + tool.id + '/' === new URL(page.url()).pathname)!.title,
+    );
 
     await page.goto('/');
     await search.fill('merge');
@@ -302,7 +305,10 @@ test.describe('search', () => {
     await input.press('ArrowDown');
     const second = await optionTitle(options.nth(1));
     await input.press('Enter');
-    await expect(page.locator('h1')).toHaveText(second);
+    await expect(page).toHaveTitle(new RegExp(second));
+    await expect(page.locator('h1')).toHaveText(
+      allTools().find((tool) => '/' + tool.id + '/' === new URL(page.url()).pathname)!.title,
+    );
     await expect(dialog).toBeHidden();
   });
 

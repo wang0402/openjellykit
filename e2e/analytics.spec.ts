@@ -231,7 +231,7 @@ test.describe('page-view counting is on in this build', () => {
     await expect.poll(() => sent.length).toBe(1);
     const [chooser] = await Promise.all([
       page.waitForEvent('filechooser'),
-      page.getByRole('main').getByRole('button', { name: 'Choose a file' }).click(),
+      page.getByRole('main').getByRole('button', { name: '选择文件' }).click(),
     ]);
     await chooser.setFiles([
       { name: `${NAME}.txt`, mimeType: 'text/plain', buffer: Buffer.from('march 4200 net\n') },

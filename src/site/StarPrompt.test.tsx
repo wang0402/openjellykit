@@ -11,7 +11,7 @@ import {
   STAR_PROMPT_DELAY_MS,
   STAR_PROMPT_KEY,
 } from './star-prompt-storage';
-import { StarPromptMount } from './ThemeControls';
+import { StarPromptMount } from './StarPromptMount';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 

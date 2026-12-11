@@ -1057,40 +1057,16 @@ test.describe('a phone that opens a very large photo at a reduced size', () => {
   }
 });
 
-test.describe('the category strip', () => {
-  test('brings the section you are in into view on a phone and fades the edges with more', async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    // The strip under the header; the page and its footer have category lists of their own.
-    const strip = page.getByRole('navigation', { name: 'Categories' }).first().getByRole('list');
-    const active = strip.locator('[aria-current="page"]');
-    const onScreen = async () => {
-      const box = await active.boundingBox();
-      return box !== null && box.x >= 0 && box.x + box.width <= 390;
-    };
-
-    // Files is the last chip: on load, with nobody scrolling, it is wholly on screen.
-    await page.goto('/files/');
-    await expect(active).toHaveText('Files');
-    await expect.poll(onScreen).toBe(true);
-    // Only the edge with more beyond it fades.
-    await expect(strip).toHaveAttribute('data-more-start', 'true');
-    await expect(strip).not.toHaveAttribute('data-more-end');
-
-    // A chip from the middle of the strip is brought to the middle of the screen.
-    await page.goto('/design/');
-    await expect.poll(onScreen).toBe(true);
-    const box = await active.boundingBox();
-    expect(Math.abs((box?.x ?? 0) + (box?.width ?? 0) / 2 - 195)).toBeLessThan(24);
-    await expect(strip).toHaveAttribute('data-more-start', 'true');
-    await expect(strip).toHaveAttribute('data-more-end', 'true');
-
-    // Scrolled back to the start, only the far edge fades.
-    await strip.evaluate((element) => {
-      element.scrollLeft = 0;
-    });
-    await expect(strip).not.toHaveAttribute('data-more-start');
-    await expect(strip).toHaveAttribute('data-more-end', 'true');
-  });
+test('the mobile drawer fits a short viewport and reaches the last category', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await page.goto('/design/');
+  await page.getByRole('button', { name: '打开左侧导航' }).click();
+  const drawer = page.getByRole('dialog', { name: '工具分类' });
+  await expect(drawer.locator('[aria-current="page"]')).toHaveAttribute('href', '/design/');
+  const last = drawer.locator('a[href="/files/"]');
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await last.click();
+  await expect(page).toHaveURL(/\/files\/$/);
+  await expect(drawer).toBeHidden();
 });

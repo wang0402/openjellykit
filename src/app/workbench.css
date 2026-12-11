@@ -131,6 +131,7 @@ body > footer,
   margin-left: var(--studio-rail);
 }
 .studio-bar {
+  view-transition-name: site-header;
   height: 58px;
   padding: 0 clamp(18px, 3.1vw, 52px);
   gap: 7px;

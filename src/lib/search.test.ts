@@ -74,7 +74,7 @@ describe('text helpers', () => {
     expect(normalise('  JSON Formatter & Validator ')).toBe('json formatter validator');
     expect(normalise('Café—Crème')).toBe('cafe creme');
     expect(tokenize('合并PDF')).toEqual(['合并', 'pdf']);
-    expect(tokenize('PDF转图片')).toEqual(['pdf', '转图片']);
+    expect(tokenize('PDF转图片')).toEqual(['pdf', '转', '图片']);
     expect(tokenize('png-to-jpg!')).toEqual(['png', 'to', 'jpg']);
     expect(tokenize('   ')).toEqual([]);
   });

@@ -186,8 +186,8 @@ test.describe('search palette', () => {
   }) => {
     await page.goto('/');
     await appReady(page);
-    await page.evaluate(() => window.scrollTo(0, 600));
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(600);
+    await page.evaluate(() => window.scrollTo(0, 240));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(240);
 
     // By shortcut: focusing the header's button would scroll the page by itself.
     await page.keyboard.press('Control+k');
@@ -209,12 +209,12 @@ test.describe('search palette', () => {
       await page.mouse.move(viewport.width / 2, viewport.height - 4);
       await page.mouse.wheel(0, 4000);
       await page.waitForTimeout(300);
-      expect(await page.evaluate(() => window.scrollY)).toBe(600);
+      expect(await page.evaluate(() => window.scrollY)).toBe(240);
     }
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
-    expect(await page.evaluate(() => window.scrollY)).toBe(600);
+    expect(await page.evaluate(() => window.scrollY)).toBe(240);
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe(
       'visible',
     );
@@ -290,7 +290,7 @@ test.describe('touch screens', () => {
       await expect(esc).toBeVisible();
       await expect(close.locator('svg')).toBeHidden();
       await page.keyboard.press('Escape');
-      await expect(wideTrigger.locator('kbd').first()).toBeVisible();
+      await expect(page.locator('.studio-rail .studio-find kbd')).toBeVisible();
     }
   });
 });

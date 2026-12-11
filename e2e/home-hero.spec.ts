@@ -677,8 +677,8 @@ test.describe('no dead end', () => {
     await dropOn(page, 'h1', [await pdf('travels.pdf')]);
     await expect(launcherRegion(page)).toBeVisible();
     await page
-      .getByRole('region', { name: 'Browse by category' })
-      .getByRole('link', { name: /PDF & Documents/ })
+      .getByRole('table', { name: '浏览分类' })
+      .getByRole('link', { name: 'PDF 文档' })
       .click();
     await expect(page).toHaveURL(/\/pdf\/$/);
     // Not carried over as a dialog nobody asked for.

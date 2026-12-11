@@ -403,7 +403,7 @@ test.describe('calculator shell', () => {
     );
 
     // What is printed: the title, the inputs as a list, the figures, the whole table, the last line.
-    await expect(page.getByRole('heading', { level: 1, name: 'Loan Calculator' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: '贷款计算' })).toBeVisible();
     await expect(inputs).toBeVisible();
     await expect(inputs).toContainText('Loan amount');
     await expect(inputs).toContainText('250000');

@@ -128,12 +128,20 @@ const FAMILY_WORDS: Readonly<Record<string, string>> = {
   powerpoint: 'slides',
 };
 
+let chineseWords: Intl.Segmenter | undefined;
+function separateChineseWords(phrase: string) {
+  if (typeof Intl.Segmenter !== 'function') return phrase;
+  chineseWords ??= new Intl.Segmenter('zh-CN', { granularity: 'word' });
+  return Array.from(chineseWords.segment(phrase), (part) => part.segment).join(' ');
+}
+
 /** Lowercases, strips accents and reduces punctuation to single spaces. */
 export function normalise(text: string): string {
   return text
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
+    .replace(/\p{Script=Han}+/gu, separateChineseWords)
     .replace(/(\p{Script=Han}+)(?=[a-z0-9])|([a-z0-9]+)(?=\p{Script=Han})/gu, '$& ')
     .replace(/[^a-z0-9\p{Script=Han}]+/gu, ' ')
     .trim();

@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
-import { siteConfig } from '../src/site.config';
 import { sha256, watchPage } from './support';
 
 /*
@@ -25,7 +24,7 @@ function filesUnder(dir: string, prefix = ''): string[] {
 test.describe('licenses page', () => {
   test('is linked from the footer of every page', async ({ page }) => {
     await page.goto('/about/');
-    await page.getByRole('contentinfo').getByRole('link', { name: 'Licenses' }).click();
+    await page.getByRole('contentinfo').getByRole('link', { name: '开源许可' }).click();
     await expect(page).toHaveURL(/\/licenses\/$/);
     await expect(page.locator('h1')).toHaveText('Open-source licenses');
   });
@@ -237,10 +236,9 @@ test.describe('licenses page', () => {
     expect(html.length).toBeLessThan(700_000);
 
     // The only trace on other pages is a link: the footer's, on the about page also the one in
-    // its paragraph on who maintains the site, and on the home page the one in its open-source
-    // section.
+    // its paragraph on who maintains the site.
     const licenseLinks = {
-      'index.html': siteConfig.repoUrl ? 2 : 1,
+      'index.html': 1,
       'about/index.html': 2,
       'code/json-formatter/index.html': 1,
     };

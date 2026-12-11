@@ -361,7 +361,7 @@ test.describe('the search palette', () => {
     test.skip(isPhone(), 'a phone has no keyboard shortcut');
     await page.goto('/');
     await page.waitForLoadState('networkidle');
-    await page.getByRole('link', { name: 'Favorites' }).first().focus();
+    await page.getByRole('link', { name: '我的收藏' }).first().focus();
     await page.keyboard.press('/');
     const dialog = palette(page);
     await expect(dialog).toBeVisible();
@@ -369,7 +369,7 @@ test.describe('the search palette', () => {
       '',
     );
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('link', { name: 'Favorites' }).first()).toBeFocused();
+    await expect(page.getByRole('link', { name: '我的收藏' }).first()).toBeFocused();
     await expect(dialog).toBeHidden();
     await expect(fading(page)).toHaveCount(0);
   });
@@ -395,7 +395,7 @@ test.describe('the search palette', () => {
     await dialog.getByRole('combobox').fill('merge');
     await expect(dialog.getByRole('option').first()).toContainText('Merge PDF');
     await expect(fading(page)).toHaveCount(0);
-    expect(await page.locator('dialog').count()).toBe(1);
+    await expect(page.getByRole('dialog', { name: 'Search tools' })).toHaveCount(1);
   });
 
   test('choosing a result changes the page without the palette fading over it', async ({
@@ -516,7 +516,9 @@ test.describe('moving between pages', () => {
     await watchTransitions(page);
     await page.goto('/pdf/');
     await page.waitForLoadState('networkidle');
-    await follow(page, /^合并 PDF/);
+    const card = page.locator('.studio-directory a[href="/pdf/merge-pdf/"]');
+    await card.focus();
+    await card.press('Enter');
     await expect(page.locator('h1')).toHaveText('合并 PDF');
     test.skip(!(await hasViewTransitions(page)), 'this browser has no view transitions');
     const [move] = await transitions(page);
@@ -525,15 +527,18 @@ test.describe('moving between pages', () => {
     // From far down a long list (a phone), the top of the new page is out of
     // sight when the move starts and the title is not carried: the page is
     // cut and fades in. What never happens is some other title travelling.
-    if (isPhone()) expect(['tool-title-pdf-merge-pdf']).toEqual(expect.arrayContaining(titles));
-    else expect(titles).toEqual(['tool-title-pdf-merge-pdf']);
+    if (await page.evaluate(() => document.documentElement.dataset.pageMove === 'cut')) {
+      expect(titles.every((title) => title === 'tool-title-pdf-merge-pdf')).toBe(true);
+    } else expect(titles).toEqual(['tool-title-pdf-merge-pdf']);
   });
 
   test('a scrolled page is cut rather than slid; an unscrolled one fades', async ({ page }) => {
     await watchTransitions(page);
     await page.goto('/pdf/');
     await page.waitForLoadState('networkidle');
-    await follow(page, /^合并 PDF/);
+    const firstCard = page.locator('.studio-tiles a[href="/pdf/merge-pdf/"]');
+    await firstCard.evaluate((el) => el.focus({ preventScroll: true }));
+    await firstCard.press('Enter');
     await expect(page.locator('h1')).toHaveText('合并 PDF');
     test.skip(!(await hasViewTransitions(page)), 'this browser has no view transitions');
     const first = await page.evaluate(() => document.documentElement.dataset.pageMove);

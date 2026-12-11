@@ -180,7 +180,7 @@ test.describe('search that always answers', () => {
 
     await press(dialog.getByRole('option', { name: /^Browse all categories/ }), hasTouch);
     await expect(page).toHaveURL(/\/#categories-heading$/);
-    await expect(page.getByRole('heading', { name: /categor/i }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: '浏览分类' }).first()).toBeVisible();
   });
 
   test('"not here yet" is an option like the others and opens the closest tool', async ({

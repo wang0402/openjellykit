@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useRef, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Link } from './Link';
 
 export function RailLink({ path, children }: { path: string; children: ReactNode }) {
@@ -35,6 +35,7 @@ export function WorkspaceNavigationClient({
   labels: { categories: string; close: string; menu: string };
 }) {
   const current = usePathname().split('/')[1] ?? '';
+  const [opened, setOpened] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -44,6 +45,7 @@ export function WorkspaceNavigationClient({
         ref={drawer}
         className="studio-drawer"
         aria-label={labels.categories}
+        onClose={() => setOpened(false)}
         onClick={(event) => {
           if (
             event.target === drawer.current ||
@@ -55,7 +57,7 @@ export function WorkspaceNavigationClient({
         <button type="button" className="drawer-close" aria-label={labels.close}>
           {closeIcon}
         </button>
-        {rail}
+        {opened && rail}
       </dialog>
       <header className="studio-bar">
         <button
@@ -64,7 +66,10 @@ export function WorkspaceNavigationClient({
           aria-label={labels.menu}
           aria-haspopup="dialog"
           aria-controls="workspace-navigation"
-          onClick={() => drawer.current?.showModal()}
+          onClick={() => {
+            setOpened(true);
+            drawer.current?.showModal();
+          }}
         >
           {menuIcon}
         </button>
