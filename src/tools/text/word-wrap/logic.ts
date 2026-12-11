@@ -11,7 +11,11 @@ export type WrapResult =
 /** A tab is counted as four columns, the width most editors give it by default. */
 const TAB_WIDTH = 4;
 
+// Printable Latin-1 characters each occupy one grapheme when the whole run is Latin-1.
+const SIMPLE_COLUMNS = /^[\x20-\xff]*$/;
+
 export function columns(text: string): number {
+  if (SIMPLE_COLUMNS.test(text)) return text.length;
   let tabs = 0;
   for (let index = 0; index < text.length; index += 1) {
     if (text.charCodeAt(index) === 9) tabs += 1;
@@ -22,8 +26,8 @@ export function columns(text: string): number {
 let segmenter: Intl.Segmenter | null | undefined;
 
 /** Splits into user-perceived characters, so a long word is never cut inside an emoji or accent. */
-function graphemes(text: string): string[] {
-  if (/^[\x00-\x7f]*$/.test(text)) return text.split('');
+function graphemes(text: string): Iterable<string> {
+  if (SIMPLE_COLUMNS.test(text)) return text;
   if (segmenter === undefined) {
     segmenter =
       typeof Intl !== 'undefined' && 'Segmenter' in Intl
