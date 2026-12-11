@@ -54,7 +54,7 @@ export function FavoriteControl({
           active && pressed && 'animate-star',
         ),
       })}
-      {!compact && <span>{active ? wordwords.favorited : words.favorite}</span>}
+      {!compact && <span>{active ? words.favorited : words.favorite}</span>}
     </button>
   );
 }
