@@ -3,7 +3,7 @@ import { expect, openTool, test, watchPage } from '@e2e/support';
 test('opens the entity tool ready to decode, under its own title', async ({ page }) => {
   const watch = watchPage(page);
   await openTool(page, 'code/html-entity-decoder');
-  await expect(page.locator('h1')).toHaveText('HTML Entity Decoder');
+  await expect(page.locator('h1')).toHaveText('HTML实体解码');
   await expect(page.getByRole('radio', { name: 'Decode' })).toBeChecked();
 
   await page

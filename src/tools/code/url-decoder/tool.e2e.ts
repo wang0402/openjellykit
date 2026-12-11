@@ -4,7 +4,7 @@ import { expect, openTool, test, watchPage } from '@e2e/support';
 test('opens ready to decode, with + kept until asked', async ({ page }) => {
   const watch = watchPage(page);
   await openTool(page, 'code/url-decoder');
-  await expect(page.locator('h1')).toHaveText('URL Decoder');
+  await expect(page.locator('h1')).toHaveText('URL解码');
   await expect(page.getByRole('radio', { name: 'Decode' })).toBeChecked();
 
   const input = page.getByRole('textbox', { name: 'Input' });

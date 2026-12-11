@@ -537,7 +537,7 @@ test.describe('moving between pages', () => {
     await page.goto('/pdf/');
     await page.waitForLoadState('networkidle');
     const firstCard = page.locator('.studio-tiles a[href="/pdf/merge-pdf/"]');
-    await firstCard.evaluate((el) => el.focus({ preventScroll: true }));
+    await firstCard.evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
     await firstCard.press('Enter');
     await expect(page.locator('h1')).toHaveText('合并 PDF');
     test.skip(!(await hasViewTransitions(page)), 'this browser has no view transitions');

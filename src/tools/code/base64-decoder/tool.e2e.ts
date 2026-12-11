@@ -9,7 +9,7 @@ import { expect, openTool, test, watchPage } from '@e2e/support';
 test('opens the Base64 tool ready to decode, under its own title', async ({ page }) => {
   const watch = watchPage(page);
   await openTool(page, 'code/base64-decoder');
-  await expect(page.locator('h1')).toHaveText('Base64 Decoder');
+  await expect(page.locator('h1')).toHaveText('Base64解码');
   await expect(page.locator('[data-tool="code/base64-decoder"]')).toHaveAttribute(
     'data-tool-host',
     'code/base64',
@@ -40,11 +40,13 @@ test('keeps the host’s other options, and says what is wrong with a bad string
 
 test('offers the full tool first among its related tools', async ({ page }) => {
   await page.goto('/code/base64-decoder/');
-  const related = page.getByRole('complementary').getByRole('link');
-  await expect(related.first()).toContainText('Base64 Encoder & Decoder');
+  const related = page.getByRole('complementary', { name: 'Related tools' }).getByRole('link');
+  await expect(related.first()).toContainText('Base64 编解码');
   // And the full tool leads to this route.
   await page.goto('/code/base64/');
   await expect(
-    page.getByRole('complementary').getByRole('link', { name: /Base64 Decoder/ }),
+    page
+      .getByRole('complementary', { name: 'Related tools' })
+      .getByRole('link', { name: /Base64解码/ }),
   ).toBeVisible();
 });

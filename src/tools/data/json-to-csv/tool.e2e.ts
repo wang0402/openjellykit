@@ -10,7 +10,7 @@ const RECORDS = '[{"name":"Okafor, Avery","city":"Lisbon"},{"name":"Mei","visits
 test('converts JSON to CSV without touching the options', async ({ page }) => {
   const watch = watchPage(page);
   await openTool(page, 'data/json-to-csv');
-  await expect(page.locator('h1')).toHaveText('JSON to CSV Converter');
+  await expect(page.locator('h1')).toHaveText('JSON转CSV');
   await expect(page.getByRole('radio', { name: 'JSON to CSV' })).toBeChecked();
 
   await page.getByRole('textbox', { name: 'Input' }).fill(RECORDS);

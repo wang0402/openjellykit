@@ -4,7 +4,7 @@ import { expect, openTool, test, watchPage } from '@e2e/support';
 test('removes only utm_ tags, and can switch to every tracker', async ({ page }) => {
   const watch = watchPage(page);
   await openTool(page, 'code/utm-remover');
-  await expect(page.locator('h1')).toHaveText('UTM Remover');
+  await expect(page.locator('h1')).toHaveText('移除UTM参数');
   await expect(page.getByRole('radio', { name: 'Only utm_ parameters' })).toBeChecked();
 
   const result = page.getByRole('textbox', { name: 'Cleaned' });
