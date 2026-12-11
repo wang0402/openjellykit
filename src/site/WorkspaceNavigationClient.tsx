@@ -37,6 +37,11 @@ export function WorkspaceNavigationClient({
   const current = usePathname().split('/')[1] ?? '';
   const [opened, setOpened] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  function dismiss() {
+    drawer.current?.close();
+    opener.current?.focus({ preventScroll: true });
+  }
   return (
     <>
       <aside className="studio-rail">{rail}</aside>
@@ -46,21 +51,27 @@ export function WorkspaceNavigationClient({
         className="studio-drawer"
         aria-label={labels.categories}
         onClose={() => setOpened(false)}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismiss();
+        }}
         onClick={(event) => {
-          if (
-            event.target === drawer.current ||
-            (event.target instanceof Element && event.target.closest('a,button'))
+          if (event.target === drawer.current) dismiss();
+          else if (
+            event.target instanceof Element &&
+            event.target.closest('a,[data-palette-trigger]')
           )
             drawer.current?.close();
         }}
       >
-        <button type="button" className="drawer-close" aria-label={labels.close}>
+        <button type="button" className="drawer-close" aria-label={labels.close} onClick={dismiss}>
           {closeIcon}
         </button>
         {opened && rail}
       </dialog>
       <header className="studio-bar">
         <button
+          ref={opener}
           className="drawer-open"
           type="button"
           aria-label={labels.menu}

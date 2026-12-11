@@ -366,6 +366,7 @@ test.describe('result bar, file shell', () => {
 
   test('keyboard: focus follows the run to the result, then Tab walks the bar in order', async ({
     page,
+    browserName,
   }) => {
     await openTool(page, 'pdf/merge-pdf');
     await page.locator('input[type="file"]').setInputFiles([
@@ -381,9 +382,12 @@ test.describe('result bar, file shell', () => {
     // Focus was on the button that started the run, so it is taken to the result.
     await expect(heading).toBeFocused();
 
+    // macOS WebKit uses Option-Tab to include links and controls in keyboard navigation.
+    const nextControl =
+      browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
     const order: string[] = [];
     for (let step = 0; step < 4; step += 1) {
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(nextControl);
       order.push(
         await page.evaluate(
           () =>
