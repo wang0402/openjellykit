@@ -417,7 +417,14 @@ body > footer,
   border: 0;
   border-radius: 0;
 }
-.studio-directory section + section:not([hidden]) {
+.studio-directory:has(> section:target) > section:not(:target) {
+  display: none;
+}
+.studio-directory,
+.studio-directory > section {
+  scroll-margin-block-start: 6rem;
+}
+.studio-directory section + section {
   border-top: 1px solid var(--line);
 }
 .studio-directory .go-arrow::after {

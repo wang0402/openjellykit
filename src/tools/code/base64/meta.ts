@@ -22,7 +22,7 @@ export default defineTool({
   ],
   related: [
     'code/jwt-decoder',
-    'code/json-formatter',
+    'code/base64-decoder',
     'security/hash-generator',
     'code/url-encoder',
     'image/image-to-base64',

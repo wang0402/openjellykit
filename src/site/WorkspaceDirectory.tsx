@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { LayoutGrid, Zap } from './icons';
-import { DirectoryFilters } from './DirectoryFilters';
+import { DirectoryFilterLink } from './DirectoryFilters';
 import { ToolMark } from '@/ui/ToolMark';
 import { workspace as w } from '@/strings/site/workspace';
 
@@ -35,7 +35,20 @@ export function WorkspaceDirectory({ sections, total }: { sections: Section[]; t
         </h2>
         <small>{w.count(total)}</small>
       </div>
-      <DirectoryFilters links={links} sections={sections} label={w.directory} />
+      <nav className="studio-filters" aria-label={w.directory}>
+        {links.map((link) => (
+          <DirectoryFilterLink key={link.id} id={link.id}>
+            {link.content}
+          </DirectoryFilterLink>
+        ))}
+      </nav>
+      <div id="directory" className="studio-directory">
+        {sections.map((section) => (
+          <section key={section.id} id={section.id} aria-label={section.label}>
+            {section.content}
+          </section>
+        ))}
+      </div>
     </section>
   );
 }
