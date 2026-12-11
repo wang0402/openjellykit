@@ -5,7 +5,7 @@
  */
 import { FILE_KINDS, kindsForToken, type AcceptToken } from '@/lib/file-kinds';
 import { toolId } from '@/lib/tool';
-import { toolLabels } from '@/strings/site/workspace';
+import { toolLabels } from '@/strings/site/tool-labels';
 import { allTools } from './registry';
 import type { SearchIndexFile } from './search-answer';
 
@@ -28,6 +28,13 @@ function kindPositions(tokens: readonly AcceptToken[] | undefined): number[] {
   return [...positions].sort((a, b) => a - b);
 }
 
+const aliases: Record<string, string> = {
+  'image/image-compressor': '图片压缩|照片压缩|压缩照片',
+  'pdf/merge-pdf': 'PDF合并|拼接PDF',
+  'social/hashtag-suggester': '热门标签|标签推荐|井号标签',
+  'social/youtube-thumbnail-image': '视频封面|封面图|视频缩略图',
+};
+
 export function buildSearchIndex(): SearchIndexFile {
   return {
     v: 2,
@@ -38,11 +45,12 @@ export function buildSearchIndex(): SearchIndexFile {
         toolId(tool),
         tool.title,
         tool.description,
-        [...tool.keywords, toolLabels[toolId(tool)]].filter(Boolean).join('|'),
+        [...tool.keywords, aliases[toolId(tool)]].filter(Boolean).join('|'),
         kindPositions(tool.accepts?.kinds),
         kindPositions(tool.produces?.kinds),
         tool.preset?.of ?? '',
         intent === 'convert' || intent === 'extract' ? 1 : 0,
+        toolLabels[toolId(tool)],
       ];
     }),
   };

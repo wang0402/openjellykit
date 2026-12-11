@@ -20,7 +20,7 @@ function isTouchScreen(page: Page): Promise<boolean> {
 
 /** The header's search button that is showing at this width. */
 function trigger(page: Page): Locator {
-  return page.locator('[data-palette-trigger] >> visible=true');
+  return page.getByRole('banner').locator('[data-palette-trigger]');
 }
 
 /** Taps on a touch project, clicks elsewhere. */
@@ -451,7 +451,7 @@ test.describe('page frame', () => {
     test.skip(browserName !== 'chromium', 'forced colours are emulated in Chromium only');
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/pdf/');
-    const chips = page.locator('a.cat-chip');
+    const chips = page.locator('.studio-rail a.studio-navlink');
     const read = () =>
       chips.evaluateAll((links) =>
         links.map((link) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { Star } from 'lucide-react';
+import { Star } from './icons';
 import { useEffect, useState } from 'react';
 import { cx } from '@/lib/cx';
 import { useStore } from '@/ui/store-hooks';

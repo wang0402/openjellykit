@@ -55,11 +55,11 @@ export function indexNowKeyFiles(): string[] {
 /** Every registered tool, read from the build output the site itself serves. */
 export function allTools(): ToolEntry[] {
   const index = JSON.parse(readFileSync(path.join(OUT, 'search-index.json'), 'utf8')) as {
-    tools: [string, string, string, string, number[], number[], string, number][];
+    tools: [string, string, string, string, number[], number[], string, number, string?][];
   };
-  return index.tools.map(([id, title, , , , , presetOf]) => ({
+  return index.tools.map(([id, title, , , , , presetOf, , localTitle]) => ({
     id,
-    title,
+    title: localTitle ?? title,
     presetOf: presetOf || null,
   }));
 }

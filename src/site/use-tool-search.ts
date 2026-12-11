@@ -34,6 +34,7 @@ function rowItem(
   engine: SearchEngine,
   expand: () => void,
   toolGroup: string,
+  useLocalTitle: boolean,
 ): ResultItem | null {
   switch (row.type) {
     case 'tool': {
@@ -42,7 +43,7 @@ function rowItem(
       return {
         key: doc.id,
         href: toolPath(doc.id),
-        title: doc.title,
+        title: (useLocalTitle && doc.localTitle) || doc.title,
         description: doc.description,
         category: categoryOf(doc.id),
         group: row.closest ? s.closestMatches : s.tools,
@@ -119,7 +120,7 @@ export function useToolSearch(query: string, enabled: boolean): ToolSearch {
       // when they answer the whole query: a closest match is a guess.
       let ranked = 0;
       const items = view.rows.flatMap((row) => {
-        const item = rowItem(row, engine, expand, toolGroup);
+        const item = rowItem(row, engine, expand, toolGroup, /\p{Script=Han}/u.test(trimmed));
         if (!item) return [];
         const best = view.exact && row.type === 'tool' && !row.closest && ranked < 3;
         return [best ? { ...item, rank: ++ranked } : item];
@@ -136,7 +137,8 @@ export function useToolSearch(query: string, enabled: boolean): ToolSearch {
       list.slice(0, max).map((item) => ({
         key: `${group}:${item.id}`,
         href: toolPath(item.id),
-        title: engine?.byId.get(item.id)?.title ?? item.title,
+        title:
+          engine?.byId.get(item.id)?.localTitle ?? engine?.byId.get(item.id)?.title ?? item.title,
         description: engine?.byId.get(item.id)?.description,
         category: categoryOf(item.id),
         group,

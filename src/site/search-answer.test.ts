@@ -42,6 +42,17 @@ const rows = (query: string, expanded = false) =>
   searchView(context, query, expanded).rows.map(describeRow);
 
 describe('the search index', () => {
+  it('provides a Chinese title for every route and resolves everyday Chinese queries', () => {
+    for (const doc of readSearchIndex(index).docs)
+      expect(doc.localTitle, doc.id).toMatch(/\p{Script=Han}/u);
+    for (const [query, id] of [
+      ['视频封面', 'social/youtube-thumbnail-image'],
+      ['图片压缩', 'image/image-compressor'],
+      ['话题标签', 'social/hashtag-suggester'],
+      ['单位换算', 'calc/unit-converter'],
+    ])
+      expect(rows(query!).slice(0, 5), query).toContain('tool:' + id);
+  });
   it('carries a row for every tool, with the kinds it takes and makes', () => {
     expect(index.v).toBe(2);
     expect(index.tools).toHaveLength(allTools.length);

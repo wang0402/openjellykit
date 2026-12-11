@@ -6,7 +6,7 @@ import type { ResolvedTool } from '@/lib/tool';
 import { toolPath } from '@/lib/tool-path';
 import { ToolMark } from '@/ui/ToolMark';
 import { FavoriteButton } from './tool-client';
-import { toolLabels } from '@/strings/site/workspace';
+import { toolLabels } from '@/strings/site/tool-labels';
 import { Link } from './Link';
 
 /** A title travels only in a move that started from a card (see Link's `carriesTitle`). */
@@ -90,7 +90,11 @@ export function ToolList({
             </span>
           </Link>
           {withFavorites && (
-            <FavoriteButton id={tool.category + '/' + tool.slug} title={tool.title} compact />
+            <FavoriteButton
+              id={tool.category + '/' + tool.slug}
+              title={toolLabels[tool.category + '/' + tool.slug] ?? tool.title}
+              compact
+            />
           )}
         </li>
       ))}

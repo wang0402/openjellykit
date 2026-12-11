@@ -129,8 +129,7 @@ export function staticPageBreadcrumb(id: StaticPageId) {
   return breadcrumbList([{ name: page.name, path: page.path }]);
 }
 
-/** The address people write to, on the site's own domain: hello@ the configured host. */
-export function contactEmail(url: string = siteConfig.url): string {
-  const host = new URL(url).hostname.replace(/^www\./, '');
-  return `hello@${host}`;
+/** Only publish a mailbox supplied by the operator. */
+export function contactEmail(): string | undefined {
+  return process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || undefined;
 }

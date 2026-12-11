@@ -46,40 +46,40 @@ function createSiteIcon(nodes: readonly SvgNode[]): SiteIcon {
   };
 }
 
-export const Archive = createSiteIcon([
+export const Archive = /* @__PURE__ */ createSiteIcon([
   ['rect', { width: '20', height: '5', x: '2', y: '3', rx: '1' }],
   ['path', { d: 'M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8' }],
   ['path', { d: 'M10 12h4' }],
 ]);
 
-export const ArrowDown = createSiteIcon([
+export const ArrowDown = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M12 5v14' }],
   ['path', { d: 'm19 12-7 7-7-7' }],
 ]);
 
-export const ArrowRight = createSiteIcon([
+export const ArrowRight = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M5 12h14' }],
   ['path', { d: 'm12 5 7 7-7 7' }],
 ]);
 
-export const ArrowUpRight = createSiteIcon([
+export const ArrowUpRight = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M7 7h10v10' }],
   ['path', { d: 'M7 17 17 7' }],
 ]);
 
-export const Braces = createSiteIcon([
+export const Braces = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1' }],
   ['path', { d: 'M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1' }],
 ]);
 
-export const BriefcaseBusiness = createSiteIcon([
+export const BriefcaseBusiness = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M12 12h.01' }],
   ['path', { d: 'M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2' }],
   ['path', { d: 'M22 13a18.15 18.15 0 0 1-20 0' }],
   ['rect', { width: '20', height: '14', x: '2', y: '6', rx: '2' }],
 ]);
 
-export const Calculator = createSiteIcon([
+export const Calculator = /* @__PURE__ */ createSiteIcon([
   ['rect', { width: '16', height: '20', x: '4', y: '2', rx: '2' }],
   ['line', { x1: '8', x2: '16', y1: '6', y2: '6' }],
   ['line', { x1: '16', x2: '16', y1: '14', y2: '18' }],
@@ -92,16 +92,16 @@ export const Calculator = createSiteIcon([
   ['path', { d: 'M8 18h.01' }],
 ]);
 
-export const ChevronRight = createSiteIcon([['path', { d: 'm9 18 6-6-6-6' }]]);
+export const ChevronRight = /* @__PURE__ */ createSiteIcon([['path', { d: 'm9 18 6-6-6-6' }]]);
 
-export const Clapperboard = createSiteIcon([
+export const Clapperboard = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'm12.296 3.464 3.02 3.956' }],
   ['path', { d: 'M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z' }],
   ['path', { d: 'M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' }],
   ['path', { d: 'm6.18 5.276 3.1 3.899' }],
 ]);
 
-export const ClipboardPaste = createSiteIcon([
+export const ClipboardPaste = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M12 14h8' }],
   ['path', { d: 'M16 4h2a2 2 0 0 1 2 2v2.37' }],
   ['path', { d: 'm17 17 3-3-3-3' }],
@@ -109,7 +109,7 @@ export const ClipboardPaste = createSiteIcon([
   ['rect', { x: '8', y: '2', width: '8', height: '4', rx: '1' }],
 ]);
 
-export const Cpu = createSiteIcon([
+export const Cpu = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M12 20v2' }],
   ['path', { d: 'M12 2v2' }],
   ['path', { d: 'M17 20v2' }],
@@ -126,7 +126,7 @@ export const Cpu = createSiteIcon([
   ['rect', { x: '8', y: '8', width: '8', height: '8', rx: '1' }],
 ]);
 
-export const FileText = createSiteIcon([
+export const FileText = /* @__PURE__ */ createSiteIcon([
   [
     'path',
     {
@@ -139,7 +139,7 @@ export const FileText = createSiteIcon([
   ['path', { d: 'M16 17H8' }],
 ]);
 
-export const FolderOpen = createSiteIcon([
+export const FolderOpen = /* @__PURE__ */ createSiteIcon([
   [
     'path',
     {
@@ -148,13 +148,13 @@ export const FolderOpen = createSiteIcon([
   ],
 ]);
 
-export const Globe = createSiteIcon([
+export const Globe = /* @__PURE__ */ createSiteIcon([
   ['circle', { cx: '12', cy: '12', r: '10' }],
   ['path', { d: 'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20' }],
   ['path', { d: 'M2 12h20' }],
 ]);
 
-export const HardDriveDownload = createSiteIcon([
+export const HardDriveDownload = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M10 18h.01' }],
   ['path', { d: 'M12 2v8' }],
   ['path', { d: 'm15 7-3 3-3-3' }],
@@ -162,24 +162,24 @@ export const HardDriveDownload = createSiteIcon([
   ['rect', { x: '2', y: '14', width: '20', height: '8', rx: '2' }],
 ]);
 
-export const History = createSiteIcon([
+export const History = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8' }],
   ['path', { d: 'M3 3v5h5' }],
   ['path', { d: 'M12 7v5l4 2' }],
 ]);
 
-export const ImageIcon = createSiteIcon([
+export const ImageIcon = /* @__PURE__ */ createSiteIcon([
   ['rect', { width: '18', height: '18', x: '3', y: '3', rx: '2', ry: '2' }],
   ['circle', { cx: '9', cy: '9', r: '2' }],
   ['path', { d: 'm21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21' }],
 ]);
 
-export const Lock = createSiteIcon([
+export const Lock = /* @__PURE__ */ createSiteIcon([
   ['rect', { width: '18', height: '11', x: '3', y: '11', rx: '2', ry: '2' }],
   ['path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' }],
 ]);
 
-export const Megaphone = createSiteIcon([
+export const Megaphone = /* @__PURE__ */ createSiteIcon([
   [
     'path',
     {
@@ -190,14 +190,14 @@ export const Megaphone = createSiteIcon([
   ['path', { d: 'M8 6v8' }],
 ]);
 
-export const MonitorSmartphone = createSiteIcon([
+export const MonitorSmartphone = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M10 14v4' }],
   ['path', { d: 'M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7' }],
   ['path', { d: 'M7 18h4' }],
   ['rect', { x: '15', y: '9', width: '7', height: '12', rx: '2' }],
 ]);
 
-export const Moon = createSiteIcon([
+export const Moon = /* @__PURE__ */ createSiteIcon([
   [
     'path',
     {
@@ -206,7 +206,7 @@ export const Moon = createSiteIcon([
   ],
 ]);
 
-export const Palette = createSiteIcon([
+export const Palette = /* @__PURE__ */ createSiteIcon([
   [
     'path',
     {
@@ -219,12 +219,12 @@ export const Palette = createSiteIcon([
   ['circle', { cx: '8.5', cy: '7.5', r: '.5', fill: 'currentColor' }],
 ]);
 
-export const RotateCw = createSiteIcon([
+export const RotateCw = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8' }],
   ['path', { d: 'M21 3v5h-5' }],
 ]);
 
-export const Save = createSiteIcon([
+export const Save = /* @__PURE__ */ createSiteIcon([
   [
     'path',
     {
@@ -235,12 +235,12 @@ export const Save = createSiteIcon([
   ['path', { d: 'M7 3v4a1 1 0 0 0 1 1h7' }],
 ]);
 
-export const Search = createSiteIcon([
+export const Search = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'm21 21-4.34-4.34' }],
   ['circle', { cx: '11', cy: '11', r: '8' }],
 ]);
 
-export const ShieldCheck = createSiteIcon([
+export const ShieldCheck = /* @__PURE__ */ createSiteIcon([
   [
     'path',
     {
@@ -250,13 +250,13 @@ export const ShieldCheck = createSiteIcon([
   ['path', { d: 'm9 12 2 2 4-4' }],
 ]);
 
-export const SquareTerminal = createSiteIcon([
+export const SquareTerminal = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'm7 11 2-2-2-2' }],
   ['path', { d: 'M11 13h4' }],
   ['rect', { width: '18', height: '18', x: '3', y: '3', rx: '2', ry: '2' }],
 ]);
 
-export const Star = createSiteIcon([
+export const Star = /* @__PURE__ */ createSiteIcon([
   [
     'path',
     {
@@ -265,7 +265,7 @@ export const Star = createSiteIcon([
   ],
 ]);
 
-export const Sun = createSiteIcon([
+export const Sun = /* @__PURE__ */ createSiteIcon([
   ['circle', { cx: '12', cy: '12', r: '4' }],
   ['path', { d: 'M12 2v2' }],
   ['path', { d: 'M12 20v2' }],
@@ -277,19 +277,19 @@ export const Sun = createSiteIcon([
   ['path', { d: 'm19.07 4.93-1.41 1.41' }],
 ]);
 
-export const Table2 = createSiteIcon([
+export const Table2 = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M3 9h18' }],
   ['path', { d: 'M9 3v18' }],
   ['rect', { x: '3', y: '3', width: '18', height: '18', rx: '2' }],
 ]);
 
-export const Type = createSiteIcon([
+export const Type = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M12 4v16' }],
   ['path', { d: 'M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2' }],
   ['path', { d: 'M9 20h6' }],
 ]);
 
-export const WifiOff = createSiteIcon([
+export const WifiOff = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M12 20h.01' }],
   ['path', { d: 'M8.5 16.429a5 5 0 0 1 7 0' }],
   ['path', { d: 'M5 12.859a10 10 0 0 1 5.17-2.69' }],
@@ -299,7 +299,7 @@ export const WifiOff = createSiteIcon([
   ['path', { d: 'm2 2 20 20' }],
 ]);
 
-export const X = createSiteIcon([
+export const X = /* @__PURE__ */ createSiteIcon([
   ['path', { d: 'M18 6 6 18' }],
   ['path', { d: 'm6 6 12 12' }],
 ]);
@@ -328,3 +328,71 @@ export function GitHubMark({ width = 24, height = 24, ...rest }: SiteIconProps) 
     </svg>
   );
 }
+
+export const House = /* @__PURE__ */ createSiteIcon([
+  ['path', { d: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8' }],
+  [
+    'path',
+    {
+      d: 'M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+    },
+  ],
+]);
+
+export const Menu = /* @__PURE__ */ createSiteIcon([
+  ['path', { d: 'M4 5h16' }],
+  ['path', { d: 'M4 12h16' }],
+  ['path', { d: 'M4 19h16' }],
+]);
+
+export const Layers = /* @__PURE__ */ createSiteIcon([
+  [
+    'path',
+    {
+      d: 'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z',
+    },
+  ],
+  ['path', { d: 'M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12' }],
+  ['path', { d: 'M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17' }],
+]);
+
+export const Zap = /* @__PURE__ */ createSiteIcon([
+  [
+    'path',
+    {
+      d: 'M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z',
+    },
+  ],
+]);
+
+export const LayoutGrid = /* @__PURE__ */ createSiteIcon([
+  ['rect', { width: '7', height: '7', x: '3', y: '3', rx: '1' }],
+  ['rect', { width: '7', height: '7', x: '14', y: '3', rx: '1' }],
+  ['rect', { width: '7', height: '7', x: '14', y: '14', rx: '1' }],
+  ['rect', { width: '7', height: '7', x: '3', y: '14', rx: '1' }],
+]);
+
+export const BookOpen = /* @__PURE__ */ createSiteIcon([
+  ['path', { d: 'M12 5v16' }],
+  [
+    'path',
+    {
+      d: 'M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z',
+    },
+  ],
+]);
+
+export const CircleHelp = /* @__PURE__ */ createSiteIcon([
+  ['circle', { cx: '12', cy: '12', r: '10' }],
+  ['path', { d: 'M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5' }],
+  ['path', { d: 'M12 17h.01' }],
+]);
+
+export const ListOrdered = /* @__PURE__ */ createSiteIcon([
+  ['path', { d: 'M11 5h10' }],
+  ['path', { d: 'M11 12h10' }],
+  ['path', { d: 'M11 19h10' }],
+  ['path', { d: 'M4 4h1v5' }],
+  ['path', { d: 'M4 9h2' }],
+  ['path', { d: 'M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02' }],
+]);

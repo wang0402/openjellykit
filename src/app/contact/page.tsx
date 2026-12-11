@@ -8,7 +8,7 @@ export const metadata: Metadata = staticPageMetadata('contact');
 
 /*
  * There is no server, so there is no form: the page gives the address and says what makes a
- * message useful. The address is built from the configured site URL, never written by hand.
+ * message useful. The address is provided by the operator, never written by hand.
  */
 export default function ContactPage() {
   const email = contactEmail();
@@ -21,9 +21,13 @@ export default function ContactPage() {
 
       <div className="prose-site">
         <p className="text-lg">
-          <a href={`mailto:${email}`} className="font-semibold break-all">
-            {email}
-          </a>
+          {email ? (
+            <a href={`mailto:${email}`} className="font-semibold break-all">
+              {email}
+            </a>
+          ) : (
+            <span>Contact email has not been configured for this preview.</span>
+          )}
         </p>
 
         <h2>What to write in about</h2>

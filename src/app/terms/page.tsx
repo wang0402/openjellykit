@@ -107,8 +107,12 @@ export default function TermsPage() {
 
         <h2>Questions</h2>
         <p>
-          Write to <a href={`mailto:${email}`}>{email}</a>, or see the{' '}
-          <Link href="/contact/">contact page</Link> for what to include.
+          {email && (
+            <>
+              Write to <a href={`mailto:${email}`}>{email}</a>.{' '}
+            </>
+          )}
+          See the <Link href="/contact/">contact page</Link> for what to include.
         </p>
       </div>
       <JsonLd data={staticPageBreadcrumb('terms')} />

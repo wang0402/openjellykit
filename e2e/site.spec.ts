@@ -257,7 +257,7 @@ test.describe('search', () => {
     await expect(options.first()).toContainText('Merge PDF');
     await search.press('Enter');
     await expect(page).toHaveURL(/\/pdf\/merge-pdf\/$/);
-    await expect(page.locator('h1')).toHaveText('Merge PDF');
+    await expect(page.locator('h1')).toHaveText('合并 PDF');
   });
 
   test('tolerates typos and understands synonyms', async ({ page }) => {
@@ -435,10 +435,7 @@ test.describe('search', () => {
 
   test('the header search button opens the palette', async ({ page }) => {
     await page.goto('/');
-    await page
-      .getByRole('banner')
-      .getByRole('button', { name: /Search tools/ })
-      .click();
+    await page.getByRole('banner').getByRole('button', { name: '查找工具' }).click();
     await expect(page.getByRole('dialog', { name: 'Search tools' })).toBeVisible();
   });
 });
@@ -522,17 +519,15 @@ test.describe('favorites and recents', () => {
     );
 
     await page.goto('/favorites/');
-    await expect(page.getByRole('link', { name: /Unit Converter/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /单位换算/ })).toBeVisible();
 
     await page.goto('/');
     await expect(
-      page
-        .getByRole('region', { name: 'Your tools' })
-        .getByRole('link', { name: 'Unit Converter' }),
+      page.getByRole('region', { name: '文件工作台' }).getByRole('link', { name: '单位换算' }),
     ).toBeVisible();
 
     await page.goto('/favorites/');
-    await page.getByRole('button', { name: 'Remove Unit Converter from favorites' }).click();
+    await page.getByRole('button', { name: 'Remove 单位换算 from favorites' }).click();
     await expect(page.getByText('No favorites yet')).toBeVisible();
   });
 
@@ -545,8 +540,8 @@ test.describe('favorites and recents', () => {
     await page.goto('/recent/');
     const links = page.locator('main ul').first().getByRole('link');
     await expect(links).toHaveCount(2);
-    await expect(links.nth(0)).toContainText('Base64 Encoder & Decoder');
-    await expect(links.nth(1)).toContainText('Word & Character Counter');
+    await expect(links.nth(0)).toContainText('Base64 编解码');
+    await expect(links.nth(1)).toContainText('字数统计');
   });
 
   test('when the browser refuses to save, a favorite lasts the visit and the person is told once', async ({
@@ -643,78 +638,40 @@ test.describe('navigation', () => {
 
   test('category pages list their tools and mark the current category', async ({ page }) => {
     await page.goto('/code/');
-    await expect(page.locator('h1')).toHaveText('Developer');
+    await expect(page.locator('h1')).toContainText('Developer');
+    const menu = page.getByRole('button', { name: '打开左侧导航' });
+    if (await menu.isVisible()) await menu.click();
     await expect(
-      page
-        .getByRole('navigation', { name: 'Categories', exact: true })
-        .getByRole('link', { name: 'Developer' }),
+      page.getByRole('navigation', { name: '工具分类' }).locator('a[href="/code/"]'),
     ).toHaveAttribute('aria-current', 'page');
-    await page
-      .getByRole('main')
-      .getByRole('link', { name: /Regex Tester/ })
-      .click();
+    if (await page.locator('.studio-drawer').isVisible())
+      await page.getByRole('button', { name: '关闭导航' }).click();
+    await page.locator('.studio-directory a[href="/code/regex-tester/"]').click();
     await expect(page).toHaveURL(/\/code\/regex-tester\/$/);
   });
 
-  test('a category page sorts its tools into task sections, each with a jump link', async ({
-    page,
-  }) => {
+  test('directory filters support touch, direct links and browser history', async ({ page }) => {
     await page.goto('/image/');
-    const jump = page.getByRole('navigation', { name: 'Jump to a task' });
-    const targets = await jump
-      .getByRole('link')
-      .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
-    // Three to six task groups, then the shortcuts.
-    expect(targets.length).toBeGreaterThanOrEqual(4);
-    expect(targets.length).toBeLessThanOrEqual(7);
-    expect(targets.at(-1)).toBe('#presets');
-    expect(new Set(targets).size).toBe(targets.length);
-
-    // Every jump link names a section of the page, in the order the sections come, and its
-    // count is the number of cards in that section.
-    const sections = await page.locator('main section[id]').evaluateAll((found) =>
-      found.map((section) => ({
-        id: section.id,
-        heading: section.querySelector('h2')?.textContent ?? '',
-        cards: section.querySelectorAll(':scope > ul > li').length,
-      })),
+    const filters = page.getByRole('navigation', { name: '功能目录' });
+    const sections = page.locator('.studio-directory > section');
+    const targets = await filters
+      .locator('a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(targets).toEqual([
+      '#directory',
+      ...(await sections.evaluateAll((nodes) => nodes.map((node) => '#' + node.id))),
+    ]);
+    await filters.locator('[href="#presets"]').click();
+    await expect(page.locator('#presets')).toBeVisible();
+    await expect(page.locator('.studio-directory > section:visible')).toHaveCount(1);
+    await page.reload();
+    await expect(filters.locator('[href="#presets"]')).toHaveAttribute('aria-current', 'true');
+    await filters.locator('[href="#directory"]').click();
+    await expect(page.locator('.studio-directory > section:visible')).toHaveCount(
+      targets.length - 1,
     );
-    expect(sections.map((section) => `#${section.id}`)).toEqual(targets);
-    for (const section of sections.slice(0, -1)) {
-      expect(section.heading, section.id).not.toBe('');
-      expect(section.cards, section.id).toBeGreaterThanOrEqual(2);
-      await expect(jump.locator(`a[href="#${section.id}"]`)).toHaveText(
-        `${section.heading}${section.cards}`,
-      );
-      await expect(page.locator(`section#${section.id}`)).toContainText(`${section.cards} tools`);
-    }
-    await expect(page.getByRole('heading', { level: 2, name: 'Convert & compress' })).toBeVisible();
-    await expect(page.getByRole('main').locator('.label-caps').first()).toHaveText(
-      /^\d+ tools · \d+ shortcuts$/,
-    );
-  });
-
-  test('a jump link brings its section to the top, clear of the header', async ({ page }) => {
-    await page.goto('/image/');
-    const jump = page.getByRole('navigation', { name: 'Jump to a task' });
-    for (const [name, id] of [
-      [/^Quick shortcuts/, 'presets'],
-      [/^Resize, crop & rotate/, 'resize'],
-    ] as const) {
-      const link = jump.getByRole('link', { name });
-      if (test.info().project.use.hasTouch) await link.tap();
-      else await link.click();
-      await expect(page).toHaveURL(new RegExp(`/image/#${id}$`));
-      const heading = page.locator(`section#${id} h2`);
-      await expect(heading).toBeInViewport();
-      const { top, headerBottom, height } = await heading.evaluate((element) => ({
-        top: element.getBoundingClientRect().top,
-        headerBottom: document.querySelector('header')?.getBoundingClientRect().bottom ?? 0,
-        height: window.innerHeight,
-      }));
-      expect(top, `#${id} is below the header`).toBeGreaterThanOrEqual(headerBottom);
-      expect(top, `#${id} is in the top half of the screen`).toBeLessThan(height / 2);
-    }
+    await page.goBack();
+    await expect(page.locator('.studio-directory > section:visible')).toHaveCount(1);
   });
 
   test('every category lists its own tools as cards and every preset as a shortcut, without script', async ({
@@ -737,29 +694,13 @@ test.describe('navigation', () => {
       expect(cards.toSorted(), `${category}: cards`).toEqual(primary.toSorted());
 
       // The shortcuts: every preset route of the category, once, as a link in the HTML.
-      const chips = await hrefs(page.locator('#presets ul ul a'));
+      const chips = await hrefs(page.locator('#presets > ul > li > a'));
       expect(chips.toSorted(), `${category}: shortcuts`).toEqual(presets.toSorted());
       await expect(page.locator('#presets'), category).toHaveCount(presets.length > 0 ? 1 : 0);
       await expect(
-        page.getByRole('navigation', { name: 'Jump to a task' }).locator('a[href="#presets"]'),
+        page.getByRole('navigation', { name: '功能目录' }).locator('a[href="#presets"]'),
         category,
       ).toHaveCount(presets.length > 0 ? 1 : 0);
-
-      // Each shelf is headed by the tool its shortcuts open.
-      const shelves = await page.locator('#presets > ul > li').evaluateAll((items) =>
-        items.map((item) => ({
-          host: item.querySelector('h3 a')?.getAttribute('href') ?? '',
-          presets: [...item.querySelectorAll(':scope ul a')].map(
-            (a) => a.getAttribute('href') ?? '',
-          ),
-        })),
-      );
-      for (const shelf of shelves) {
-        for (const preset of shelf.presets) {
-          const entry = mine.find((tool) => `/${tool.id}/` === preset);
-          expect(`/${entry?.presetOf}/`, `${preset} sits under its host`).toBe(shelf.host);
-        }
-      }
 
       // The structured data still names every route, own tools and presets alike.
       const listed = await page

@@ -409,11 +409,11 @@ test.describe('the site around the tools', () => {
     );
     // In-app navigation between saved pages needs no connection either.
     await page
-      .getByRole('navigation', { name: 'Your tools' })
-      .getByRole('link', { name: 'Recent' })
+      .getByRole('navigation', { name: '文件工作台' })
+      .getByRole('link', { name: '最近使用' })
       .click();
     await expect(page).toHaveURL(/\/recent\/$/);
-    await expect(page.getByRole('link', { name: /Word & Character Counter/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /字数统计/ })).toBeVisible();
     await page.goto('/favorites/');
     await expect(page.getByText('No favorites yet')).toBeVisible();
     watch.assertClean('shell, offline');
@@ -441,7 +441,7 @@ test.describe('the site around the tools', () => {
 
     const [chooser] = await Promise.all([
       page.waitForEvent('filechooser'),
-      page.getByRole('main').getByRole('button', { name: 'Choose a file' }).click(),
+      page.getByRole('main').getByRole('button', { name: '选择文件' }).click(),
     ]);
     await chooser.setFiles([
       { name: 'offline.pdf', mimeType: 'application/pdf', buffer: await makePdf(2) },
@@ -668,7 +668,7 @@ test.describe('a new deployment', () => {
       expect(await (await page.reload())!.text()).toContain('deployment-2');
       await page.goto(`${origin}/code/uuid-generator/`);
       await expect(page.locator('[data-tool-ready]')).toBeAttached();
-      await expect(page.locator('h1')).toHaveText('UUID Generator');
+      await expect(page.locator('h1')).toHaveText('UUID生成');
     } finally {
       await context.close();
       server.closeAllConnections();

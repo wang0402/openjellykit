@@ -67,15 +67,23 @@ test.describe('trust pages', () => {
     });
   }
 
-  test('contact gives an address on the site’s own domain, and no form', async ({ page }) => {
+  test('contact shows the configured inbox or preview state, and no form', async ({ page }) => {
     await page.goto('/contact/');
     const main = page.getByRole('main');
-    const mail = main.getByRole('link', { name: /^hello@/ });
-    await expect(mail.first()).toBeVisible();
-    const address = (await mail.first().textContent()) ?? '';
-    expect(address).toMatch(/^hello@[a-z0-9.-]+$/);
-    expect(address).not.toContain('www.');
-    await expect(mail.first()).toHaveAttribute('href', `mailto:${address}`);
+    const mail = main.locator('a[href^="mailto:"]');
+    if (process.env.NEXT_PUBLIC_CONTACT_EMAIL) {
+      await expect(mail.first()).toHaveAttribute(
+        'href',
+        'mailto:' + process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+      );
+    } else if (await mail.count()) {
+      await expect(mail.first()).toHaveAttribute(
+        'href',
+        'mailto:' + (await mail.first().innerText()),
+      );
+    } else {
+      await expect(main).toContainText('Contact email has not been configured');
+    }
     await expect(main.locator('form, input, textarea')).toHaveCount(0);
   });
 

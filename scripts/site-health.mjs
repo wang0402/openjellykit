@@ -118,7 +118,7 @@ export function metaContent(html, key) {
   return null;
 }
 
-function linkHref(html, rel) {
+export function linkHref(html, rel) {
   for (const a of tagsNamed(html, 'link')) {
     const rels = (a.rel ?? '').toLowerCase().split(/\s+/);
     if (rels.includes(rel) && a.href) return a.href;

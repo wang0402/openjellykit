@@ -71,9 +71,7 @@ const hasViewTransitions = (page: Page) =>
 
 /** The header's search control: a field on wide screens, an icon on narrow ones. */
 function searchTrigger(page: Page) {
-  return isPhone()
-    ? page.locator('header button[aria-label="Search tools"]')
-    : page.locator('header button[data-palette-trigger][aria-keyshortcuts]');
+  return page.getByRole('banner').locator('[data-palette-trigger]');
 }
 
 const palette = (page: Page) => page.getByRole('dialog', { name: 'Search tools' });
@@ -430,7 +428,7 @@ test.describe('the search palette', () => {
     );
     await dialog.getByRole('combobox').press('Enter');
     await expect(page).toHaveURL(/\/pdf\/merge-pdf\/$/);
-    await expect(page.locator('h1')).toHaveText('Merge PDF');
+    await expect(page.locator('h1')).toHaveText('合并 PDF');
     expect(await copies).toBe(0);
     if (await hasViewTransitions(page)) {
       expect((await transitions(page)).map((entry) => entry.types)).toEqual([['page-move']]);
@@ -490,9 +488,9 @@ test.describe('moving between pages', () => {
         .evaluate((element) => getComputedStyle(element).viewTransitionName),
     ).toBe((await hasViewTransitions(page)) ? 'site-header' : undefined);
 
-    await follow(page, /^PDF & Documents/);
+    await follow(page, /^PDF 文档/);
     await expect(page).toHaveURL(/\/pdf\/$/);
-    await expect(page.locator('h1')).toHaveText('PDF & Documents');
+    await expect(page.locator('h1')).toHaveText('PDF Studio.');
 
     if (await hasViewTransitions(page)) {
       const [move, ...rest] = await transitions(page);
@@ -506,9 +504,9 @@ test.describe('moving between pages', () => {
       expect(await transitions(page)).toEqual([]);
     }
     // The page is usable at once: the fade does not swallow the next click.
-    await follow(page, /^Merge PDF/);
+    await follow(page, /^合并 PDF/);
     await expect(page).toHaveURL(/\/pdf\/merge-pdf\/$/);
-    await expect(page.locator('h1')).toHaveText('Merge PDF');
+    await expect(page.locator('h1')).toHaveText('合并 PDF');
     watch.assertClean('moving between pages');
   });
 
@@ -518,8 +516,8 @@ test.describe('moving between pages', () => {
     await watchTransitions(page);
     await page.goto('/pdf/');
     await page.waitForLoadState('networkidle');
-    await follow(page, /^Merge PDF/);
-    await expect(page.locator('h1')).toHaveText('Merge PDF');
+    await follow(page, /^合并 PDF/);
+    await expect(page.locator('h1')).toHaveText('合并 PDF');
     test.skip(!(await hasViewTransitions(page)), 'this browser has no view transitions');
     const [move] = await transitions(page);
     expect(move?.types).toEqual(['page-move', 'title-move']);
@@ -535,8 +533,8 @@ test.describe('moving between pages', () => {
     await watchTransitions(page);
     await page.goto('/pdf/');
     await page.waitForLoadState('networkidle');
-    await follow(page, /^Merge PDF/);
-    await expect(page.locator('h1')).toHaveText('Merge PDF');
+    await follow(page, /^合并 PDF/);
+    await expect(page.locator('h1')).toHaveText('合并 PDF');
     test.skip(!(await hasViewTransitions(page)), 'this browser has no view transitions');
     const first = await page.evaluate(() => document.documentElement.dataset.pageMove);
     // A phone has to scroll to reach even the first cards; a desktop does not.
@@ -545,8 +543,8 @@ test.describe('moving between pages', () => {
     await page.goto('/pdf/');
     await page.waitForLoadState('networkidle');
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await follow(page, /^Add Page Numbers to PDF/);
-    await expect(page.locator('h1')).toHaveText('Add Page Numbers to PDF');
+    await follow(page, /^添加页码/);
+    await expect(page.locator('h1')).toHaveText('添加页码');
     expect(await page.evaluate(() => document.documentElement.dataset.pageMove)).toBe('cut');
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
     // No group moves the page: the stylesheet takes the animation off it.
@@ -561,7 +559,7 @@ test.describe('moving between pages', () => {
     await page.waitForLoadState('networkidle');
     await page
       .locator('main')
-      .getByRole('link', { name: /^PDF & Documents/ })
+      .getByRole('link', { name: /^PDF 文档/ })
       .first()
       .focus();
     await page.keyboard.press('Enter');
@@ -584,27 +582,20 @@ test.describe('moving between pages', () => {
     expect(await transitions(page)).toEqual([]);
   });
 
-  test('on a narrow screen the category strip settles on the section you are in', async ({
-    page,
-  }) => {
-    test.skip(!isPhone(), 'the strip only scrolls on a narrow screen');
-    const inView = async () => {
-      const chip = page.locator('nav[aria-label="Categories"] a[aria-current="page"]');
-      const box = await chip.boundingBox();
-      const width = page.viewportSize()?.width ?? 0;
-      return box !== null && box.x >= 0 && box.x + box.width <= width;
-    };
-    // First load: it is simply there.
+  test('the mobile drawer identifies the current section after navigation', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/files/');
-    await expect(page.locator('h1')).toBeVisible();
-    await expect.poll(inView).toBe(true);
-    // Moving to another section: the strip slides to it once the page has changed.
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-    await follow(page, /^Social & Marketing/);
+    const menu = page.getByRole('button', { name: '打开左侧导航' });
+    await menu.click();
+    const drawer = page.getByRole('dialog', { name: '工具分类' });
+    await expect(drawer.locator('[aria-current="page"]')).toHaveAttribute('href', '/files/');
+    await drawer.locator('a[href="/social/"]').click();
     await expect(page).toHaveURL(/\/social\/$/);
-    await expect.poll(inView).toBe(true);
-    expect(await page.evaluate(() => window.scrollX)).toBe(0);
+    await expect(drawer).toBeHidden();
+    await menu.click();
+    await expect(drawer.locator('[aria-current="page"]')).toHaveAttribute('href', '/social/');
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeFocused();
   });
 });
 
@@ -928,10 +919,10 @@ for (const how of ['the system setting', 'the switch in Settings'] as const) {
     test('moving between pages starts no transition', async ({ page }) => {
       await page.goto('/');
       await page.waitForLoadState('networkidle');
-      await follow(page, /^PDF & Documents/);
+      await follow(page, /^PDF 文档/);
       await expect(page).toHaveURL(/\/pdf\/$/);
-      await follow(page, /^Merge PDF/);
-      await expect(page.locator('h1')).toHaveText('Merge PDF');
+      await follow(page, /^合并 PDF/);
+      await expect(page.locator('h1')).toHaveText('合并 PDF');
       expect(await transitions(page)).toEqual([]);
     });
 
@@ -1099,7 +1090,7 @@ test.describe('cost', () => {
     await page.waitForLoadState('networkidle');
     const link = page
       .locator('main')
-      .getByRole('link', { name: /^PDF & Documents/ })
+      .getByRole('link', { name: /^PDF 文档/ })
       .first();
     await link.hover();
     await page.waitForLoadState('networkidle');
@@ -1135,7 +1126,7 @@ test.describe('cost', () => {
     });
     await session.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     await link.click();
-    await expect(page.locator('h1')).toHaveText('PDF & Documents');
+    await expect(page.locator('h1')).toHaveText('PDF Studio.');
     await page.waitForTimeout(600);
     const move = await page.evaluate(() => (window as unknown as { __move: Frames }).__move);
     await session.send('Emulation.setCPUThrottlingRate', { rate: 1 });

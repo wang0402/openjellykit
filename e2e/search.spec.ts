@@ -32,7 +32,7 @@ async function press(locator: Locator, touch: boolean) {
 
 async function openPalette(page: Page, touch: boolean) {
   await page.goto('/about/');
-  await press(page.getByRole('banner').getByRole('button', { name: /Search tools/ }), touch);
+  await press(page.getByRole('banner').getByRole('button', { name: '查找工具' }), touch);
   const dialog = page.getByRole('dialog', { name: 'Search tools' });
   await expect(dialog.getByRole('combobox')).toBeFocused();
   return dialog;

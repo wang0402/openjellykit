@@ -414,7 +414,7 @@ test.describe('the picker, the shortcut and paste', () => {
     const main = page.getByRole('main');
     const [chooser] = await Promise.all([
       page.waitForEvent('filechooser'),
-      main.getByRole('button', { name: 'Choose a file' }).click(),
+      main.getByRole('button', { name: '选择文件' }).click(),
     ]);
     expect(chooser.isMultiple()).toBe(true);
     await chooser.setFiles([await pdf('one.pdf'), await pdf('two.pdf'), await pdf('three.pdf')]);

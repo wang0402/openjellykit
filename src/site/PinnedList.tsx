@@ -83,7 +83,7 @@ export function PinnedList({ kind, hues }: { kind: 'favorites' | 'recents'; hues
                 <span className="flex items-center gap-2">
                   <ToolMark id={item.id} size="sm" />
                   <span className="truncate text-sm font-semibold text-ink">
-                    {doc?.title ?? item.title}
+                    {doc?.localTitle ?? doc?.title ?? item.title}
                   </span>
                 </span>
                 <span className="line-clamp-2 min-h-[2.25rem] text-[13px] leading-snug text-ink-soft">

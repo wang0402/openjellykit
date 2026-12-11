@@ -18,6 +18,7 @@ export type SearchDoc = {
   /** `category/slug` */
   id: string;
   title: string;
+  localTitle?: string;
   description: string;
   keywords: string[];
   /** Kind ids (as in `@/lib/file-kinds`) of the files the tool takes. */

@@ -34,6 +34,7 @@ export type SearchIndexFile = {
     produces: number[],
     host: string,
     converts: 0 | 1,
+    localTitle?: string,
   ][];
 };
 
@@ -47,11 +48,12 @@ export function readSearchIndex(file: SearchIndexFile): { docs: SearchDoc[]; kin
   const kindIds = (positions: readonly number[] | undefined) =>
     (positions ?? []).flatMap((position) => kinds[position]?.id ?? []);
   const docs: SearchDoc[] = file.tools.map(
-    ([id, title, description, keywords, accepts, produces, host, converts]) => ({
+    ([id, title, description, keywords, accepts, produces, host, converts, localTitle]) => ({
       id,
       title,
       description,
-      keywords: keywords ? keywords.split('|') : [],
+      localTitle,
+      keywords: [...(keywords ? keywords.split('|') : []), ...(localTitle ? [localTitle] : [])],
       accepts: kindIds(accepts),
       produces: kindIds(produces),
       host: host || undefined,

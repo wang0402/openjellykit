@@ -130,13 +130,7 @@ describe('breadcrumbs', () => {
 });
 
 describe('contactEmail', () => {
-  it('writes hello@ on the configured domain, without www', () => {
-    expect(contactEmail('https://www.example.org')).toBe('hello@example.org');
-    expect(contactEmail('https://tools.example.org/')).toBe('hello@tools.example.org');
-    expect(contactEmail('http://localhost:3000')).toBe('hello@localhost');
-  });
-
-  it('defaults to the site URL', () => {
-    expect(contactEmail()).toBe(contactEmail(siteConfig.url));
+  it('only uses the explicitly configured inbox', () => {
+    expect(contactEmail()).toBe(process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || undefined);
   });
 });

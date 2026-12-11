@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
-import { Layers, Zap } from 'lucide-react';
+import { Layers, Zap, ArrowUpRight } from './icons';
 import type { CategoryId } from '@/content/categories';
 import { getCategory } from '@/content/categories';
 import { toolId, toolPath } from '@/lib/tool-path';
 import { CategoryMark } from './CategoryIcon';
-import { ArrowUpRight } from './icons';
 import { Link } from './Link';
 import { getToolById, primaryToolsInCategory } from './registry';
 import { ToolMark } from '@/ui/ToolMark';
-import { categoryNames, toolLabels, workspace as w } from '@/strings/site/workspace';
+import { toolLabels } from '@/strings/site/tool-labels';
+import { categoryNames, workspace as w } from '@/strings/site/workspace';
 
 export function WorkspaceCover({
   category,
@@ -28,7 +28,7 @@ export function WorkspaceCover({
         </div>
         <h1>
           {category === 'pdf' ? w.pdfStudio : (meta?.name ?? w.title)}
-          <em>.</em>
+          <em aria-hidden="true">.</em>
         </h1>
         <p>{category === 'pdf' ? w.pdfIntro : (meta?.blurb ?? w.intro)}</p>
         {children}

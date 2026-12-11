@@ -1,4 +1,16 @@
-import { BookOpen, CircleHelp, ListOrdered, Layers } from 'lucide-react';
+import {
+  BookOpen,
+  CircleHelp,
+  ListOrdered,
+  Layers,
+  ChevronRight,
+  Cpu,
+  Globe,
+  HardDriveDownload,
+  Lock,
+  Save,
+  SquareTerminal,
+} from './icons';
 import { ViewTransition } from 'react';
 import { TITLE_MOVE } from '@/lib/motion';
 import { titleMoveName } from '@/lib/motion-nav';
@@ -9,9 +21,8 @@ import { getCategory, type CategoryId } from '@/content/categories';
 import { toolId, toolPath, type ResolvedTool } from '@/lib/tool';
 import { absoluteUrl, siteConfig } from '@/site.config';
 import { ToolMark } from '@/ui/ToolMark';
-import { toolLabels } from '@/strings/site/workspace';
+import { toolLabels } from '@/strings/site/tool-labels';
 import { Faq } from './Faq';
-import { ChevronRight, Cpu, Globe, HardDriveDownload, Lock, Save, SquareTerminal } from './icons';
 import {
   breadcrumbSchema,
   JsonLd,
@@ -208,7 +219,7 @@ export async function ToolPage({
             </ul>
           </div>
         </div>
-        <FavoriteButton id={id} title={tool.title} />
+        <FavoriteButton id={id} title={toolLabels[id] ?? tool.title} />
       </header>
 
       <section
@@ -303,7 +314,7 @@ export async function ToolPage({
       </div>
 
       <JsonLd data={structuredData(tool)} />
-      <VisitRecorder id={id} title={tool.title} />
+      <VisitRecorder id={id} title={toolLabels[id] ?? tool.title} />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutGrid, Zap } from 'lucide-react';
+import { LayoutGrid, Zap } from './icons';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ToolMark } from '@/ui/ToolMark';
 import { workspace as w } from '@/strings/site/workspace';
@@ -15,7 +15,11 @@ export function WorkspaceDirectory({ sections, total }: { sections: Section[]; t
     };
     sync();
     window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
   }, [sections]);
   return (
     <section className="studio-section">
