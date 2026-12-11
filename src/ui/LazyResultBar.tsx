@@ -60,6 +60,8 @@ let watching = false;
 const waiting = new Set<() => void>();
 
 function onSign(event: Event) {
+  // Download links also dispatch clicks from script. Only a person's click starts the upgrade.
+  if (event.type === 'click' && !event.isTrusted) return;
   // Keep the button under the pointer until its first click has been delivered.
   const standing =
     event.target instanceof Element && event.target.closest('[data-result-standing]');

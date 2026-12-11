@@ -165,6 +165,8 @@ describe('LazyResultBar', () => {
       expect(container.contains(target)).toBe(true);
       act(() => target.click());
       expect(save).toHaveBeenCalledOnce();
+      expect(code.asked()).toBe(false);
+      act(() => void document.body.dispatchEvent(new Event('keydown', { bubbles: true })));
       await until(() => code.asked());
       code.arrive();
       await until(() => bar() !== null);
