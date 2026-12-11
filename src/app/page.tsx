@@ -1,4 +1,3 @@
-import { FolderOpen } from 'lucide-react';
 import type { Metadata } from 'next';
 import { categories, categoryHues } from '@/content/categories';
 import { categoryExampleIds } from '@/content/popular';
@@ -7,7 +6,7 @@ import { absoluteUrl, siteConfig } from '@/site.config';
 import { CategoryMark } from '@/site/CategoryIcon';
 import { FeaturedTools } from '@/site/WorkspaceCover';
 import { HomeHero } from '@/site/HomeHero';
-import { ArrowRight, History, Star } from '@/site/icons';
+import { ArrowRight, FolderOpen, History, Star } from '@/site/icons';
 import { JsonLd, ORGANIZATION_ID, organizationSchema, WEBSITE_ID } from '@/site/JsonLd';
 import { Link } from '@/site/Link';
 import { pageMetadata } from '@/site/metadata';

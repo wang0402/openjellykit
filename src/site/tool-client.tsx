@@ -1,12 +1,10 @@
 'use client';
 
-import { Star } from './icons';
-import { useEffect, useState } from 'react';
+import { cloneElement, useEffect, useState, type ReactElement, type SVGProps } from 'react';
 import { cx } from '@/lib/cx';
 import { useStore } from '@/ui/store-hooks';
 import { toast } from '@/ui/toast';
 import { favoritesStore, isFavorite, recordVisit, toggleFavorite, type Pinned } from './user-data';
-import { s } from '@/strings/site/tool';
 
 /** Adds the tool to "recently used" when its page is opened. Renders nothing. */
 export function VisitRecorder({ id, title }: Pinned) {
@@ -16,7 +14,17 @@ export function VisitRecorder({ id, title }: Pinned) {
   return null;
 }
 
-export function FavoriteButton({ id, title, compact = false }: Pinned & { compact?: boolean }) {
+export function FavoriteControl({
+  id,
+  title,
+  compact = false,
+  icon,
+  words,
+}: Pinned & {
+  compact?: boolean;
+  icon: ReactElement<SVGProps<SVGSVGElement>>;
+  words: { favorite: string; favorited: string; added: string; removed: string };
+}) {
   const favorites = useStore(favoritesStore);
   const active = isFavorite(favorites, id);
   // The star arrives only when it is pressed, never when the page opens on a favorite.
@@ -24,12 +32,12 @@ export function FavoriteButton({ id, title, compact = false }: Pinned & { compac
   return (
     <button
       type="button"
-      aria-label={compact ? (active ? s.favorited : s.favorite) + ' · ' + title : undefined}
+      aria-label={compact ? (active ? words.favorited : words.favorite) + ' · ' + title : undefined}
       aria-pressed={active}
       onClick={() => {
         const added = toggleFavorite({ id, title });
         setPressed(true);
-        toast(added ? s.addedToFavorites : s.removedFromFavorites, { tone: 'ok' });
+        toast(added ? words.added : words.removed, { tone: 'ok' });
       }}
       className={cx(
         compact && 'studio-star',
@@ -39,15 +47,14 @@ export function FavoriteButton({ id, title, compact = false }: Pinned & { compac
           : 'border-field bg-surface text-ink-soft shadow-lift hover:bg-sunken hover:text-ink',
       )}
     >
-      <Star
-        aria-hidden="true"
-        className={cx(
+      {cloneElement(icon, {
+        className: cx(
           'size-4',
           active && 'fill-accent text-accent',
           active && pressed && 'animate-star',
-        )}
-      />
-      {!compact && <span>{active ? s.favorited : s.favorite}</span>}
+        ),
+      })}
+      {!compact && <span>{active ? wordwords.favorited : words.favorite}</span>}
     </button>
   );
 }

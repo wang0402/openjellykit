@@ -9,7 +9,7 @@ import { SINK_MS, toast, Toaster } from '@/ui/toast';
 import { CategoryNav } from './CategoryNav';
 import { offlineStore, type OfflineState } from './offline-client';
 import { OfflineFact } from './OfflineFact';
-import { FavoriteButton } from './tool-client';
+import { FavoriteButton } from './FavoriteButton';
 import { favoritesStore } from './user-data';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });

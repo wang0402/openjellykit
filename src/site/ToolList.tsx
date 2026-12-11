@@ -5,7 +5,7 @@ import { titleMoveName } from '@/lib/motion-nav';
 import type { ResolvedTool } from '@/lib/tool';
 import { toolPath } from '@/lib/tool-path';
 import { ToolMark } from '@/ui/ToolMark';
-import { FavoriteButton } from './tool-client';
+import { FavoriteButton } from './FavoriteButton';
 import { toolLabels } from '@/strings/site/tool-labels';
 import { Link } from './Link';
 
