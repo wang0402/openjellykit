@@ -1,6 +1,6 @@
 'use client';
 
-import { cloneElement, useEffect, useState, type ReactElement, type SVGProps } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { cx } from '@/lib/cx';
 import { useStore } from '@/ui/store-hooks';
 import { toast } from '@/ui/toast';
@@ -22,7 +22,7 @@ export function FavoriteControl({
   words,
 }: Pinned & {
   compact?: boolean;
-  icon: ReactElement<SVGProps<SVGSVGElement>>;
+  icon: ReactNode;
   words: { favorite: string; favorited: string; added: string; removed: string };
 }) {
   const favorites = useStore(favoritesStore);
@@ -47,13 +47,16 @@ export function FavoriteControl({
           : 'border-field bg-surface text-ink-soft shadow-lift hover:bg-sunken hover:text-ink',
       )}
     >
-      {cloneElement(icon, {
-        className: cx(
-          'size-4',
-          active && 'fill-accent text-accent',
+      <span
+        data-favorite-icon=""
+        className={cx(
+          'inline-flex',
+          active && 'text-accent [&>svg]:fill-current',
           active && pressed && 'animate-star',
-        ),
-      })}
+        )}
+      >
+        {icon}
+      </span>
       {!compact && <span>{active ? words.favorited : words.favorite}</span>}
     </button>
   );

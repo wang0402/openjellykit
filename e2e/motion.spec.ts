@@ -133,15 +133,15 @@ test.describe('the page opens still', () => {
     const pressed = page.getByRole('button', { name: 'Favorited' });
     await expect(pressed).toHaveAttribute('aria-pressed', 'true');
     // Pressed: the star arrives.
-    await expect(pressed.locator('svg')).toHaveClass(/animate-star/);
+    await expect(pressed.locator('[data-favorite-icon]')).toHaveClass(/animate-star/);
     await page.reload();
     await expect(page.getByRole('button', { name: 'Favorited' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    await expect(page.getByRole('button', { name: 'Favorited' }).locator('svg')).not.toHaveClass(
-      /animate-star/,
-    );
+    await expect(
+      page.getByRole('button', { name: 'Favorited' }).locator('[data-favorite-icon]'),
+    ).not.toHaveClass(/animate-star/);
   });
 });
 

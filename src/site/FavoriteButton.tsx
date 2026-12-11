@@ -7,7 +7,7 @@ export function FavoriteButton(props: Pinned & { compact?: boolean }) {
   return (
     <FavoriteControl
       {...props}
-      icon={<Star />}
+      icon={<Star className="size-4" />}
       words={{
         favorite: s.favorite,
         favorited: s.favorited,
