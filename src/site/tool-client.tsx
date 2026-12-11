@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import { cx } from '@/lib/cx';
 import { useStore } from '@/ui/store-hooks';
 import { toast } from '@/ui/toast';
 import { favoritesStore, isFavorite, recordVisit, toggleFavorite, type Pinned } from './user-data';
@@ -39,22 +38,9 @@ export function FavoriteControl({
         setPressed(true);
         toast(added ? words.added : words.removed, { tone: 'ok' });
       }}
-      className={cx(
-        compact && 'studio-star',
-        'inline-flex h-9 shrink-0 press items-center gap-1.5 rounded-md border px-3 text-[13px] font-medium',
-        active
-          ? 'border-accent-line bg-accent-soft text-ink'
-          : 'border-field bg-surface text-ink-soft shadow-lift hover:bg-sunken hover:text-ink',
-      )}
+      className={compact ? 'tool-favorite studio-star press' : 'tool-favorite press'}
     >
-      <span
-        data-favorite-icon=""
-        className={cx(
-          'inline-flex',
-          active && 'text-accent [&>svg]:fill-current',
-          active && pressed && 'animate-star',
-        )}
-      >
+      <span data-favorite-icon="" className={active && pressed ? 'animate-star' : undefined}>
         {icon}
       </span>
       {!compact && <span>{active ? words.favorited : words.favorite}</span>}

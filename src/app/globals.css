@@ -1145,3 +1145,21 @@ html[data-pins='2'] [data-pins-slot]:not([data-ready]) {
   color: var(--accent-text);
   background: var(--accent-soft);
 }
+
+@layer components {
+  .tool-favorite {
+    @apply inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-field bg-surface px-3 text-[13px] font-medium text-ink-soft shadow-lift;
+  }
+  .tool-favorite:hover {
+    @apply bg-sunken text-ink;
+  }
+  .tool-favorite[aria-pressed='true'] {
+    @apply border-accent-line bg-accent-soft text-ink;
+  }
+  [data-favorite-icon] {
+    display: inline-flex;
+  }
+  .tool-favorite[aria-pressed='true'] [data-favorite-icon] svg {
+    @apply fill-accent text-accent;
+  }
+}
