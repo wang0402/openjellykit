@@ -62,7 +62,7 @@ test('choosing a task shows it open', async ({ page }) => {
   watch.assertClean();
 });
 
-test('a section opens and closes from the keyboard', async ({ page }) => {
+test('a section opens and closes from the keyboard', async ({ page, browserName }) => {
   const watch = watchPage(page);
   await openTool(page, 'code/git-command-reference');
   const undo = section(page, 'Undo mistakes');
@@ -73,7 +73,9 @@ test('a section opens and closes from the keyboard', async ({ page }) => {
   await expect(undo).toHaveAttribute('open', '');
   await expect(undo.getByText('git reflog', { exact: false }).first()).toBeVisible();
   // The entries are reachable with Tab, starting from the section's own copy buttons.
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(
+    browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab',
+  );
   await expect(undo.getByRole('button', { name: /^Copy git / }).first()).toBeFocused();
   await summary.focus();
   await page.keyboard.press('Space');

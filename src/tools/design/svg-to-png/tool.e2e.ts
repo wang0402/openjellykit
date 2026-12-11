@@ -51,5 +51,8 @@ test('offers WebP only where this browser writes it, and says so', async ({ page
     .locator('input[type="file"]')
     .setInputFiles({ name: 'icon.svg', mimeType: 'image/svg+xml', buffer: ICON });
   await page.getByRole('button', { name: 'Convert', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Download icon.png' })).toBeVisible();
+  const saved = await savedFile(page, () =>
+    page.getByRole('button', { name: 'Save icon.png', exact: true }).click(),
+  );
+  expect(pngSize(saved.bytes)).toEqual({ width: 24, height: 16 });
 });

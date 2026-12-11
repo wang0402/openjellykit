@@ -154,7 +154,10 @@ test('gives a JPEG back for a JPEG by default, and WebP is one choice away', asy
   await openTool(page, 'image/image-compressor');
   const saveAs = page.getByLabel('Save as');
   await expect(saveAs).toHaveValue('same');
-  await expect(saveAs.locator('option[value="webp"]')).toHaveText('WebP (usually smallest)');
+  const supportsWebP = await canEncode(page, 'image/webp');
+  const webpOption = saveAs.locator('option[value="webp"]');
+  if (supportsWebP) await expect(webpOption).toHaveText('WebP (usually smallest)');
+  else await expect(webpOption).toHaveCount(0);
 
   await page.locator('input[type="file"]').setInputFiles({
     name: 'a.jpg',
@@ -171,7 +174,7 @@ test('gives a JPEG back for a JPEG by default, and WebP is one choice away', asy
 
   await saveAs.selectOption('webp');
   await page.getByRole('button', { name: 'Compress images' }).click();
-  if (await canEncode(page, 'image/webp')) {
+  if (supportsWebP) {
     const webp = await savedFile(page, () =>
       page.getByRole('button', { name: 'Save a.webp', exact: true }).click(),
     );
