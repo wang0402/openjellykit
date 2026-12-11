@@ -154,6 +154,22 @@ describe('LazyResultBar', () => {
       expect(bar()).toBeNull();
     });
 
+    it('delivers a first click to the standing save button before upgrading', async () => {
+      const code = holdTheCode();
+      const save = vi.fn();
+      const button = createElement('button', { type: 'button', onClick: save }, 'Save');
+      const standing = createElement('div', { 'data-result-standing': '' }, button);
+      await mount({ ...arrived, fallback: standing }, { preloaded: false });
+      const target = container.querySelector('button')!;
+      act(() => void target.dispatchEvent(new Event('pointerdown', { bubbles: true })));
+      expect(container.contains(target)).toBe(true);
+      act(() => target.click());
+      expect(save).toHaveBeenCalledOnce();
+      await until(() => code.asked());
+      code.arrive();
+      await until(() => bar() !== null);
+    });
+
     it.each(['pointermove', 'touchstart', 'keydown', 'focusin', 'scroll'])(
       'fetches the code at the first %s, and the bar takes over',
       async (sign) => {
