@@ -130,7 +130,10 @@ test('resizes by dragging a corner and moves with the arrow keys', async ({ page
   // From the bottom right corner to the middle of the picture.
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.75, box.y + box.height * 0.75, { steps: 4 });
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });
+  // The phone's visual viewport can shift slightly when the drag starts.
+  const shown = await stage.boundingBox();
+  if (!shown) throw new Error('the stage disappeared during the drag');
+  await page.mouse.move(shown.x + shown.width / 2, shown.y + shown.height / 2, { steps: 4 });
   await page.mouse.up();
 
   const width = Number(await field(page, 'Width').inputValue());
