@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { buffer } from 'node:stream/consumers';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import AxeBuilder from '@axe-core/playwright';
@@ -765,8 +766,7 @@ export async function otherWayToSave(page: Page, name: string | RegExp): Promise
 }
 
 export async function readDownload(download: Download): Promise<Buffer> {
-  const file = await download.path();
-  return readFileSync(file);
+  return buffer(await download.createReadStream());
 }
 
 const OFFERED_NAMES = '__e2eOfferedNames';
