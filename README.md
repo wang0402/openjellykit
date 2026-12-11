@@ -54,14 +54,15 @@ Product branding, tagline, and links live in a single file: [`src/site.config.ts
 
 Copy `.env.example` to `.env.local` (values are read at build time):
 
-| Variable                     | Default                 | Meaning                                                                                                                 |
-| ---------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`       | `http://localhost:3000` | Canonical base URL of your deployment (**must be set** for any live deployment; drives canonicals, sitemap, and email). |
-| `NEXT_PUBLIC_ALLOW_INDEXING` | `false`                 | Kept `false` by default (`noindex` + `Disallow: /`). Set to `true` for production.                                      |
+| Variable                     | Default                 | Meaning                                                                                                              |
+| ---------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`       | `http://localhost:3000` | Canonical base URL of your deployment (**must be set** for any live deployment; drives canonicals and sitemap URLs). |
+| `NEXT_PUBLIC_CONTACT_EMAIL`  | unset                   | Monitored public contact mailbox shown on the contact and terms pages. Required for public releases.                 |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | `false`                 | Kept `false` by default (`noindex` + `Disallow: /`). Set to `true` for production.                                   |
 
 ### Deploying
 
-`pnpm build` writes a complete static site to `out/`.
+`pnpm build` writes a local preview to `out/`. For a public release, set the HTTPS origin, contact mailbox and indexing flag, then run `pnpm build:release`. The same checks run on Vercel production deployments. They verify the exported canonical URLs, sitemap, robots directives and contact links.
 
 - **Vercel:** `vercel.json` configures the build command, serves `out/` directly (`"framework": null`), and attaches the security headers (`CSP`, `COOP`, `CORP`, `HSTS`, `Permissions-Policy`, `/sw.js` `no-cache`).
 - **Other static hosts:** Serve `out/` with directory indexes, `404.html`, `application/wasm` for `.wasm`, and the headers from `vercel.json`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#deploying).

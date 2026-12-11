@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { isIP } from 'node:net';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -53,10 +54,13 @@ export function verifyRelease(out, { origin, email }) {
       throw new Error('Wrong contact address on ' + route);
   }
 }
-if (
-  import.meta.url === pathToFileURL(process.argv[1] ?? '').href &&
-  (process.env.PUBLIC_RELEASE === '1' || process.env.VERCEL_ENV === 'production')
-) {
-  const config = releaseConfig(process.env);
-  if (process.argv[2] === '--verify') verifyRelease('out', config);
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  // Resolve the dotenv reader from Next so the guard and the static export see identical values.
+  const require = createRequire(import.meta.url);
+  const requireFromNext = createRequire(require.resolve('next/package.json'));
+  requireFromNext('@next/env').loadEnvConfig(process.cwd(), false);
+  if (process.env.PUBLIC_RELEASE === '1' || process.env.VERCEL_ENV === 'production') {
+    const config = releaseConfig(process.env);
+    if (process.argv[2] === '--verify') verifyRelease('out', config);
+  }
 }

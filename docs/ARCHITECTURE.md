@@ -218,8 +218,8 @@ What enforces it here:
   `/methodology/`) present and free of vendor names, at least four external sources cited on
   `/methodology/`, no invented person as author and no parent company in a footer. Run it alone
   with `pnpm site-health` after a build.
-- **Copy.** The trust pages describe only what the code does. The contact address is `hello@` on
-  the configured domain (`contactEmail()`), never typed into a page.
+- **Copy.** The trust pages describe only what the code does. The contact and terms pages share the mailbox configured through
+  `NEXT_PUBLIC_CONTACT_EMAIL`. The release build requires it.
 - **Product cohesion.** The standard asks whether routes should share state in one workspace. The
   answer here is no: each tool is a one-shot job with its own inputs, and results are used on the
   spot. Tools link to related tools instead (`relatedTools` in `src/site/registry.ts`); there is no
