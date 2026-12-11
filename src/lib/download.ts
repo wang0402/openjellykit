@@ -224,7 +224,7 @@ export function setDragDownload(
 }
 
 const COMPRESSED =
-  /\.(?:zip|gz|7z|rar|png|jpe?g|webp|avif|gif|mp3|m4a|aac|ogg|opus|flac|mp4|m4v|mov|webm|mkv|pdf|docx|xlsx|pptx|woff2?)$/i;
+  /\.(?:zip|gz|7z|rar|ico|png|jpe?g|webp|avif|gif|mp3|m4a|aac|ogg|opus|flac|mp4|m4v|mov|webm|mkv|pdf|docx|xlsx|pptx|woff2?)$/i;
 
 function isCompressed(name: string): boolean {
   return COMPRESSED.test(name);

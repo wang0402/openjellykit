@@ -172,9 +172,9 @@ test('gives a JPEG back for a JPEG by default, and WebP is one choice away', asy
   expect(jpg.name).toBe('a-min.jpg');
   expect(jpg.bytes.subarray(0, 3).toString('hex')).toBe('ffd8ff');
 
-  await saveAs.selectOption('webp');
-  await page.getByRole('button', { name: 'Compress images' }).click();
   if (supportsWebP) {
+    await saveAs.selectOption('webp');
+    await page.getByRole('button', { name: 'Compress images' }).click();
     const webp = await savedFile(page, () =>
       page.getByRole('button', { name: 'Save a.webp', exact: true }).click(),
     );

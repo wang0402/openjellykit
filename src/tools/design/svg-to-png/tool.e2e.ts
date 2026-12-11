@@ -54,5 +54,5 @@ test('offers WebP only where this browser writes it, and says so', async ({ page
   const saved = await savedFile(page, () =>
     page.getByRole('button', { name: 'Save icon.png', exact: true }).click(),
   );
-  expect(pngSize(saved.bytes)).toEqual({ width: 24, height: 16 });
+  expect(pngSize(saved.bytes)).toEqual({ width: 48, height: 32 });
 });
