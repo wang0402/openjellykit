@@ -1,5 +1,7 @@
 'use client';
 
+import { ToolMark } from '@/ui/ToolMark';
+
 import type { CSSProperties, ReactNode } from 'react';
 import { toolPath } from '@/lib/tool-path';
 import { useMounted, useStore } from '@/ui/store-hooks';
@@ -39,7 +41,7 @@ function Chips({
               style={{ '--hue': hueOf(hues, item.id) } as CSSProperties}
               className="flex h-8 max-w-full press items-center gap-2 rounded-md border border-line bg-surface px-2.5 text-[13px] font-medium text-ink-soft shadow-lift hover:border-line-strong hover:text-ink"
             >
-              <span aria-hidden="true" className="cat-dot size-1.5 shrink-0 rounded-full" />
+              <ToolMark id={item.id} size="xs" />
               <span className="truncate">{item.title}</span>
             </Link>
           </li>

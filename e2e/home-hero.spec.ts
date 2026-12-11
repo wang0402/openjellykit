@@ -54,15 +54,14 @@ const png = (name = 'photo.png'): TestFile => ({
 });
 
 const hero = (page: Page) => page.locator('[data-hero]');
-const card = (page: Page) => hero(page).locator('[data-hero-card]');
+const card = (page: Page) => hero(page).locator('.home-cover');
 // "Drop anything" with a pointer, "Open anything" on a touch screen: one line, two wordings.
-const invitation = (page: Page) => hero(page).locator('p', { hasText: 'Drop anything' });
-const well = (page: Page) => hero(page).locator('[data-drop-well]');
+const invitation = (page: Page) => hero(page).getByText('搜索工具，或拖入文件查看可用操作。');
 const search = (page: Page) => page.getByRole('combobox', { name: /Search \d+ tools/ });
 const results = (page: Page) => page.getByRole('listbox', { name: 'Matching tools' });
-const chooseButton = (page: Page) => hero(page).getByRole('button', { name: 'Choose a file' });
+const chooseButton = (page: Page) => hero(page).getByRole('button', { name: '选择文件' });
 // In the card: a file's answer, drawn under it, has a "Paste" of its own.
-const pasteButton = (page: Page) => card(page).getByRole('button', { name: 'Paste', exact: true });
+const pasteButton = (page: Page) => card(page).getByRole('button', { name: '粘贴', exact: true });
 const surface = (page: Page) => page.locator('#file-drop');
 const tray = (page: Page) =>
   page.getByRole('button', { name: /ready\. Open the file launcher\.$/ });
@@ -131,55 +130,18 @@ const settled = (locator: Locator) =>
   );
 
 test.describe('at rest', () => {
-  test('the first words invite a drop, and the first screen holds the whole hero', async ({
-    page,
-    isMobile,
-    hasTouch,
-  }) => {
+  test('the first screen offers search and file actions', async ({ page, isMobile }) => {
     const watch = watchPage(page);
     const size = await open(page, isMobile);
-
-    await expect(invitation(page)).toBeVisible();
-    // Nothing can be dragged in on a touch screen, so the same line does not say "drop" there.
-    await expect(invitation(page).locator('span:visible')).toHaveText(
-      hasTouch ? 'Open anything' : 'Drop anything',
-    );
-    await expect(hero(page)).toContainText('We’ll figure out what it is.');
-    await expect(hero(page)).toContainText('Files stay on this device. Nothing is uploaded.');
-    // The page's heading and the words under the card are the ones the site is found by.
-    await expect(page.locator('h1')).toHaveText(`${siteConfig.tagline}.`);
     await expect(page).toHaveTitle(`${siteConfig.name}: ${siteConfig.tagline}`);
-    await expect(page.locator('h1')).toBeInViewport();
-
-    // The invitation, both buttons and the field, without scrolling.
-    for (const part of [invitation(page), chooseButton(page), pasteButton(page), search(page)]) {
+    for (const part of [invitation(page), chooseButton(page), search(page)]) {
+      await expect(part).toBeVisible();
       const box = await part.boundingBox();
-      expect(box, 'drawn').not.toBeNull();
-      expect(box!.y).toBeGreaterThanOrEqual(0);
       expect(box!.y + box!.height).toBeLessThanOrEqual(size.height);
     }
-    // And in that order: the heading, the invitation, the buttons, then the field.
-    const order = await Promise.all(
-      [page.locator('h1'), invitation(page), chooseButton(page), search(page)].map(
-        async (part) => (await part.boundingBox())!.y,
-      ),
-    );
-    expect([...order].sort((a, b) => a - b)).toEqual(order);
-
-    // It is drawn as a place to drop: a dashed well, with the invitation and the buttons in it.
-    await expect(well(page)).toHaveCSS('border-top-style', 'dashed');
-    await expect(well(page).getByRole('button')).toHaveCount(2);
-    // The shortcut beside "Paste" is for a keyboard: not shown on a touch screen.
-    await expect(pasteButton(page).locator('kbd').first()).toBeVisible({ visible: !hasTouch });
-
-    // Targets a thumb can hit (allow half-pixel tolerance for Firefox subpixel rounding of 44px).
-    for (const target of [search(page), chooseButton(page), pasteButton(page)]) {
-      expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
-    }
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-    await expectNoSidewaysScroll(page, 'home at rest');
-    await expectAccessible(page, 'home at rest');
-    watch.assertClean('home at rest');
+    await expectNoSidewaysScroll(page, 'workspace at rest');
+    await expectAccessible(page, 'workspace at rest');
+    watch.assertClean('workspace at rest');
   });
 
   test('fits a small phone too, where “Choose a file” leads', async ({ page, isMobile }) => {
@@ -205,17 +167,7 @@ test.describe('at rest', () => {
     isMobile,
   }) => {
     const html = await (await page.request.get('/')).text();
-    for (const words of [
-      'Drop anything',
-      'We’ll figure out what it is.',
-      'Choose a file',
-      // A few of the formats it takes, files and pasted text alike.
-      '>PDF<',
-      '>MP4<',
-      '>JWT<',
-      'Files stay on this device. Nothing is uploaded.',
-      'id="home-search"',
-    ]) {
+    for (const words of ['选择文件', '浏览分类', '常用操作', 'id="home-search"']) {
       expect(html).toContain(words);
     }
 
@@ -225,7 +177,7 @@ test.describe('at rest', () => {
     await expect(card(page)).toBeVisible();
     const places = () =>
       page.evaluate(() =>
-        ['[data-hero-card]', '#home-search', '#popular-heading'].map((selector) => {
+        ['[data-hero-card]', '#home-search', '#categories-heading'].map((selector) => {
           const box = document.querySelector(selector)?.getBoundingClientRect();
           return box ? [Math.round(box.x), Math.round(box.y + window.scrollY)] : null;
         }),
@@ -249,62 +201,27 @@ test.describe('at rest', () => {
     await expect(pasteButton(page)).toBeHidden();
   });
 
-  test('the index tabs are whole: a family that does not fit is left out, never cut', async ({
-    page,
-    isMobile,
-  }) => {
-    await open(page, isMobile);
-    const tabs = await hero(page)
-      .locator('[data-kind-tab]')
-      .evaluateAll((all) => {
-        const row = all[0]!.parentElement!.getBoundingClientRect();
-        return all.map((tab) => {
-          const box = tab.getBoundingClientRect();
-          return {
-            name: tab.textContent,
-            shown: box.bottom > row.top + 1 && box.top < row.bottom,
-            whole: box.left >= row.left - 0.5 && box.right <= row.right + 0.5,
-          };
-        });
-      });
-    const shown = tabs.filter((tab) => tab.shown);
-    expect(shown.every((tab) => tab.whole)).toBe(true);
-    // The first families are always there; a desktop has room for the first nine.
-    expect(shown.slice(0, 4).map((tab) => tab.name)).toEqual(['PDF', 'Images', 'Video', 'Audio']);
-    if (!isMobile) expect(shown.map((tab) => tab.name)).toContain('Code');
-  });
-
   test('a quick action opens its working tool on desktop and phone', async ({ page, isMobile }) => {
     await open(page, isMobile);
-    const actions = page.getByRole('region', { name: 'Quick actions' });
+    const actions = page.locator('.studio-tiles');
     const links = actions.getByRole('link');
     await expect(links).toHaveCount(4);
     await links.filter({ hasText: 'JSON Formatter' }).click();
     await expect(page).toHaveURL(/\/code\/json-formatter\/$/);
     await toolReady(page);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('JSON Formatter');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('格式化 JSON');
     await expectNoSidewaysScroll(page, 'tool reached from a quick action');
   });
 
-  test('below it: every category, the popular tools, and what the site can do', async ({
+  test('the category directory provides direct entries for all twelve modules', async ({
     page,
     isMobile,
   }) => {
     await open(page, isMobile);
-    const categories = page.getByRole('region', { name: 'Browse by category' });
-    await expect(categories.getByRole('listitem')).toHaveCount(12);
-    await expect(categories.getByRole('listitem').first()).toContainText('PDF & Documents');
-    const popular = page.getByRole('region', { name: 'Popular tools' });
-    await expect(popular.getByRole('link').first()).toContainText('Merge PDF');
-    // The overview a search engine reads, and the questions: both still in the page.
-    await expect(page.getByRole('table')).toHaveCount(1);
-    await expect(page.getByRole('region', { name: /^Frequently asked questions/ })).toBeVisible();
-
-    // Both come after the hero.
-    const tops = await Promise.all(
-      [card(page), categories, popular].map(async (part) => (await part.boundingBox())!.y),
-    );
-    expect([...tops].sort((a, b) => a - b)).toEqual(tops);
+    const table = page.getByRole('table', { name: '浏览分类' });
+    await expect(table.getByRole('rowheader')).toHaveCount(12);
+    await expect(table.getByRole('rowheader').first()).toContainText('PDF 文档');
+    await expect(table.getByRole('link')).toHaveCount(48);
   });
 });
 
@@ -322,13 +239,6 @@ test.describe('a file over the window', () => {
     await expect(hint).toHaveText('Drop it to see what you can do.');
     await expect(kind).toBeVisible();
     await expect(kind.locator('xpath=..')).toHaveCSS('opacity', '1');
-    await expect(invitation(page).locator('xpath=..')).toHaveCSS('opacity', '0');
-    // Its tab is the one that comes up.
-    await expect(hero(page).locator('[data-kind-tab][data-on]')).toHaveText('PDF');
-    // It grows where it stands: nothing around it is laid out again.
-    await expect
-      .poll(async () => (await card(page).boundingBox())!.width)
-      .toBeGreaterThan(at!.width);
     expect(
       await card(page).evaluate((element: HTMLElement) => [
         element.offsetWidth,
@@ -344,7 +254,7 @@ test.describe('a file over the window', () => {
 
     // The drag ends without a drop: back to the invitation.
     await expect(surface(page)).toBeHidden({ timeout: 3000 });
-    await expect(invitation(page).locator('xpath=..')).toHaveCSS('opacity', '1');
+    await expect(kind).toBeHidden();
     await expect(launcher(page)).toHaveCount(0);
   });
 
@@ -359,20 +269,18 @@ test.describe('a file over the window', () => {
     let release = await holdOver(page, [png('a.png'), png('b.png'), png('c.png')]);
     await expect(kind).toHaveText('3 images.');
     await expect(hint).toHaveText('Drop them to see what you can do.');
-    await expect(hero(page).locator('[data-kind-tab][data-on]')).toHaveText('Images');
     await release();
     await expect(surface(page)).toBeHidden({ timeout: 3000 });
 
     release = await holdOver(page, [png('a.png'), await pdf()]);
     await expect(kind).toHaveText('2 files.');
-    await expect(hero(page).locator('[data-kind-tab][data-on]')).toHaveCount(0);
     await release();
     await expect(surface(page)).toBeHidden({ timeout: 3000 });
 
     // A type the browser does not report: the words the page came with.
     release = await holdOver(page, [textFile('mystery.xyz', 'who knows')]);
-    await expect(kind).toHaveText('Drop it here.');
-    await expect(hint).toHaveText('You will see everything you can do with it.');
+    await expect(kind).toHaveText('松开以选择工具');
+    await expect(hint).toHaveText('根据文件类型查看可用操作');
     await release();
   });
 
@@ -622,7 +530,7 @@ test.describe('answered in place', () => {
     await expect(search(page)).toBeFocused();
 
     // The button in the field clears it, by touch as well, and keeps the field.
-    await press(page.getByRole('button', { name: 'Clear the search' }), hasTouch);
+    await press(page.getByRole('button', { name: '清除搜索' }), hasTouch);
     await expect(search(page)).toHaveValue('');
     await expect(search(page)).toBeFocused();
     await expect(results(page).getByRole('option')).toHaveCount(0);

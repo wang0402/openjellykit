@@ -1,7 +1,10 @@
 'use client';
 
-import { CornerDownLeft } from 'lucide-react';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { ToolMark } from '@/ui/ToolMark';
+
+import { CategoryMark } from './CategoryIcon';
+import { CornerDownLeft, LayoutGrid } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { getCategory, isCategoryId } from '@/content/categories';
 import { cx } from '@/lib/cx';
 import {
@@ -109,11 +112,15 @@ export function SearchResults({
           onClick={() => onChoose(item)}
           className={answerRowClass(level, 'cursor-pointer')}
         >
-          <span
-            aria-hidden="true"
-            style={category ? ({ '--hue': category.hue } as CSSProperties) : undefined}
-            className={cx('size-2 shrink-0 rounded-full', category ? 'cat-dot' : 'bg-line-strong')}
-          />
+          {category ? (
+            item.href.split('/').filter(Boolean).length === 2 ? (
+              <ToolMark id={item.href} size="sm" />
+            ) : (
+              <CategoryMark id={category.id} size="sm" />
+            )
+          ) : (
+            <LayoutGrid size={18} />
+          )}
           <span className="min-w-0 flex-1">
             <span className={cx(answerTitleClass(level), 'truncate')}>{item.title}</span>
             {item.description ? (

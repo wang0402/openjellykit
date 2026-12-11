@@ -1,5 +1,4 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { siteConfig } from '../src/site.config';
 import { expectAccessible, expectNoSidewaysScroll, watchPage } from './support';
 
 /*
@@ -10,9 +9,9 @@ import { expectAccessible, expectNoSidewaysScroll, watchPage } from './support';
  */
 
 const TRUST_PAGES = [
-  { link: 'Terms of use', path: '/terms/', heading: 'Terms of use' },
-  { link: 'Contact', path: '/contact/', heading: 'Contact' },
-  { link: 'Methodology', path: '/methodology/', heading: 'Methodology' },
+  { link: '使用条款', path: '/terms/', heading: 'Terms of use' },
+  { link: '联系', path: '/contact/', heading: 'Contact' },
+  { link: '工具说明', path: '/methodology/', heading: 'Methodology' },
 ];
 
 /** Activates a link the way this project's visitor would: a tap on a touch screen, else a click. */
@@ -112,7 +111,7 @@ test.describe('trust pages', () => {
 test.describe('home page overview', () => {
   test('a table lists every category with typical jobs and a tool count', async ({ page }) => {
     await page.goto('/');
-    const table = page.getByRole('table', { name: /Categories, typical jobs/ });
+    const table = page.getByRole('table', { name: '浏览分类' });
     await expect(table).toBeVisible();
     const rows = table.getByRole('row');
     // A header row and one row per category.
@@ -125,7 +124,7 @@ test.describe('home page overview', () => {
 
   test('a job in the table opens its tool by pointer or touch', async ({ page }) => {
     await page.goto('/');
-    const table = page.getByRole('table', { name: /Categories, typical jobs/ });
+    const table = page.getByRole('table', { name: '浏览分类' });
     const job = table.getByRole('row').nth(1).getByRole('cell').first().getByRole('link').first();
     const name = (await job.textContent()) ?? '';
     await activate(page, job);
@@ -134,13 +133,14 @@ test.describe('home page overview', () => {
 
   test('a category in the table opens by keyboard', async ({ page }) => {
     await page.goto('/');
-    const table = page.getByRole('table', { name: /Categories, typical jobs/ });
+    const table = page.getByRole('table', { name: '浏览分类' });
     const category = table.getByRole('rowheader').first().getByRole('link');
-    const name = ((await category.textContent()) ?? '').trim();
+    const path = await category.getAttribute('href');
     await category.focus();
     await expect(category).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+    await expect(page).toHaveURL(new RegExp(path + '$'));
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('declares the site with an Organization as publisher', async ({ page }) => {
@@ -151,85 +151,13 @@ test.describe('home page overview', () => {
   });
 });
 
-test.describe('open source', () => {
-  const repo = siteConfig.repoUrl ?? '';
-  test.skip(repo === '', 'this copy of the site names no repository');
-
-  test('the home page links the repository from its header, hero, own section and footer', async ({
-    page,
-  }) => {
-    const watch = watchPage(page);
-    await page.goto('/');
-
-    const star = { name: /^Star on GitHub/ };
-    await expect(page.getByRole('banner').getByRole('link', star)).toBeVisible();
-    const main = page.getByRole('main');
-    await expect(main.getByRole('link', { name: /^100% open source MIT on GitHub/ })).toBeVisible();
-    const section = page.getByRole('region', { name: 'Built in the open' });
-    await expect(section).toContainText('MIT License');
-    await expect(section.getByRole('link', star)).toBeVisible();
-    await expect(section.getByRole('link', { name: /^Browse the code/ })).toBeVisible();
-    // The way back into the site from there: how to check the claims, and what the site is built on.
-    await expect(section.getByRole('link', { name: 'Verify the privacy claims' })).toHaveAttribute(
-      'href',
-      '/verify/',
-    );
-    await expect(section.getByRole('link', { name: 'Open-source licenses' })).toHaveAttribute(
-      'href',
-      '/licenses/',
-    );
-    const footer = page.getByRole('contentinfo');
-    await expect(footer.getByRole('link', star)).toBeVisible();
-    await expect(footer.getByRole('link', { name: 'Source code', exact: true })).toBeVisible();
-
-    // Every one of them leaves in a tab of its own, hands this page to nobody, and has a name.
-    const links = page.locator(`a[href="${repo}"]`);
-    await expect(links).toHaveCount(6);
-    for (const link of await links.all()) {
-      await expect(link).toHaveAttribute('target', '_blank');
-      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-      await expect(link).toHaveAccessibleName(/\S/);
-    }
-    // The marks are drawn in the page: no badge and no star count is fetched from anywhere.
-    await expect(page.locator('img[src*="github"], img[src*="shields"]')).toHaveCount(0);
-    await expectNoSidewaysScroll(page, 'home with the repository links');
-    await expectAccessible(page, 'home with the repository links');
-    watch.assertClean('home with the repository links');
-  });
-
-  test('the header shows the link only where the row has room for it, on one line', async ({
-    page,
-  }) => {
-    for (const [width, shown] of [
-      [320, false],
-      [360, false],
-      [375, false],
-      [390, true],
-      [412, true],
-      [768, true],
-      [1280, true],
-    ] as const) {
-      await page.setViewportSize({ width, height: 720 });
-      await page.goto('/about/');
-      const banner = page.getByRole('banner');
-      const link = banner.getByRole('link', { name: 'Star on GitHub' });
-      await expect(link, `${width} px`).toBeVisible({ visible: shown });
-      await expectNoSidewaysScroll(page, `header at ${width} px`);
-      if (!shown) continue;
-      // It took its place from the room that was spare, not from the search button beside it.
-      const search = await banner.locator('[data-palette-trigger]:visible').boundingBox();
-      expect(search!.width, `search at ${width} px`).toBeGreaterThanOrEqual(34);
-      // On the same line as the theme switch after it, and clear of it.
-      const [at, next] = [
-        (await link.boundingBox())!,
-        (await banner.getByRole('button', { name: /light and dark/ }).boundingBox())!,
-      ];
-      expect(Math.abs(at.y + at.height / 2 - (next.y + next.height / 2))).toBeLessThanOrEqual(1);
-      expect(at.x + at.width).toBeLessThanOrEqual(next.x);
-    }
-  });
+test('the workspace links to licenses without repository promotions', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', { name: '开源许可' }),
+  ).toHaveAttribute('href', '/licenses/');
 });
-
 test.describe('search snippets', () => {
   for (const path of ['/', '/pdf/', '/pdf/crop-pdf/', '/terms/', '/settings/']) {
     test(`${path} has a title and description search results show in full`, async ({ page }) => {

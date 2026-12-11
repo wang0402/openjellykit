@@ -1,3 +1,4 @@
+import { BookOpen, CircleHelp, ListOrdered, Layers } from 'lucide-react';
 import { ViewTransition } from 'react';
 import { TITLE_MOVE } from '@/lib/motion';
 import { titleMoveName } from '@/lib/motion-nav';
@@ -7,7 +8,8 @@ import type { ComponentType, ReactNode } from 'react';
 import { getCategory, type CategoryId } from '@/content/categories';
 import { toolId, toolPath, type ResolvedTool } from '@/lib/tool';
 import { absoluteUrl, siteConfig } from '@/site.config';
-import { CategoryMark } from './CategoryIcon';
+import { ToolMark } from '@/ui/ToolMark';
+import { toolLabels } from '@/strings/site/workspace';
 import { Faq } from './Faq';
 import { ChevronRight, Cpu, Globe, HardDriveDownload, Lock, Save, SquareTerminal } from './icons';
 import {
@@ -166,7 +168,7 @@ export async function ToolPage({
 
       <header className="tool-masthead mb-4 flex flex-wrap items-start justify-between gap-x-6 gap-y-2.5 sm:mb-6 sm:gap-y-3">
         <div className="flex min-w-0 items-start gap-3.5">
-          <CategoryMark id={category} size="lg" className="mt-0.5 max-sm:hidden" />
+          <ToolMark id={id} size="xl" />
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-[1.75rem] sm:leading-9">
               {/* Arrives from the card that was followed here, where there was one. */}
@@ -175,7 +177,7 @@ export async function ToolPage({
                 share={{ [TITLE_MOVE]: TITLE_MOVE, default: 'none' }}
                 default="none"
               >
-                <span className="inline-block">{tool.title}</span>
+                <span className="inline-block">{toolLabels[id] ?? tool.title}</span>
               </ViewTransition>
             </h1>
             <p className="mt-1 max-w-2xl text-[15px] text-ink-soft sm:leading-relaxed">
@@ -227,6 +229,7 @@ export async function ToolPage({
       <div className="mt-10 grid gap-x-14 gap-y-12 border-t border-line pt-10 sm:mt-14 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <article className="min-w-0">
           <h2 className="text-xl font-semibold tracking-tight text-ink">
+            <BookOpen className="section-glyph" aria-hidden="true" />
             {s.aboutTool(tool.title)}
           </h2>
           <div className="prose-site mt-3">
@@ -235,7 +238,10 @@ export async function ToolPage({
             ))}
           </div>
 
-          <h2 className="mt-12 text-xl font-semibold tracking-tight text-ink">{s.howItWorks}</h2>
+          <h2 className="mt-12 text-xl font-semibold tracking-tight text-ink">
+            <ListOrdered className="section-glyph" aria-hidden="true" />
+            {s.howItWorks}
+          </h2>
           <ol className="mt-4 flex max-w-[68ch] flex-col gap-3">
             {tool.howItWorks.map((step, index) => (
               <li key={step} className="flex gap-3.5">
@@ -250,7 +256,10 @@ export async function ToolPage({
             ))}
           </ol>
 
-          <h2 className="mt-12 text-xl font-semibold tracking-tight text-ink">{s.questions}</h2>
+          <h2 className="mt-12 text-xl font-semibold tracking-tight text-ink">
+            <CircleHelp className="section-glyph" aria-hidden="true" />
+            {s.questions}
+          </h2>
           <div className="mt-4">
             <Faq items={tool.faq} />
           </div>
@@ -271,6 +280,7 @@ export async function ToolPage({
 
         <aside aria-labelledby="related-heading" className="min-w-0">
           <h2 id="related-heading" className="label-caps mb-3">
+            <Layers className="section-glyph" aria-hidden="true" />
             {s.relatedTools}
           </h2>
           {related.length > 0 ? (

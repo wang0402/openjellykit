@@ -16,7 +16,7 @@ export function VisitRecorder({ id, title }: Pinned) {
   return null;
 }
 
-export function FavoriteButton({ id, title }: Pinned) {
+export function FavoriteButton({ id, title, compact = false }: Pinned & { compact?: boolean }) {
   const favorites = useStore(favoritesStore);
   const active = isFavorite(favorites, id);
   // The star arrives only when it is pressed, never when the page opens on a favorite.
@@ -24,6 +24,7 @@ export function FavoriteButton({ id, title }: Pinned) {
   return (
     <button
       type="button"
+      aria-label={compact ? (active ? s.favorited : s.favorite) + ' · ' + title : undefined}
       aria-pressed={active}
       onClick={() => {
         const added = toggleFavorite({ id, title });
@@ -31,6 +32,7 @@ export function FavoriteButton({ id, title }: Pinned) {
         toast(added ? s.addedToFavorites : s.removedFromFavorites, { tone: 'ok' });
       }}
       className={cx(
+        compact && 'studio-star',
         'inline-flex h-9 shrink-0 press items-center gap-1.5 rounded-md border px-3 text-[13px] font-medium',
         active
           ? 'border-accent-line bg-accent-soft text-ink'
@@ -45,7 +47,7 @@ export function FavoriteButton({ id, title }: Pinned) {
           active && pressed && 'animate-star',
         )}
       />
-      <span>{active ? s.favorited : s.favorite}</span>
+      {!compact && <span>{active ? s.favorited : s.favorite}</span>}
     </button>
   );
 }

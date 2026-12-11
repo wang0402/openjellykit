@@ -45,7 +45,6 @@ export const MISC_FILES = [
   '/icon-192.png',
   '/icon-512.png',
   '/apple-touch-icon.png',
-  '/art/paper-fold.webp',
   '/search-index.json',
   '/file-index.json',
 ];
@@ -84,11 +83,13 @@ export function buildOffline({ outDir, root = ROOT, quiet = false }) {
   for (const required of [...SHELL_PAGES, OFFLINE_PAGE]) {
     build.html(required.slice(1));
   }
-  for (const file of MISC_FILES) {
+  const categoryIds = readCategoryIds(root);
+  const misc = [...MISC_FILES, ...categoryIds.map((id) => `/tool-marks/${id}.svg`)];
+  for (const file of misc) {
     if (!existsSync(path.join(outDir, file))) throw new Error(`build output is missing ${file}`);
   }
 
-  const staticPages = builtStaticPages(outDir, readCategoryIds(root));
+  const staticPages = builtStaticPages(outDir, categoryIds);
   for (const { dir } of staticPages) {
     const page = build.staticPage(dir);
     const file = path.join(outDir, dir, 'index.html');
@@ -106,7 +107,7 @@ export function buildOffline({ outDir, root = ROOT, quiet = false }) {
   const producesOf = new Map(fileIndex.map((row) => [row[0], row[13] ?? []]));
   // A preset route runs its host's code, so it relies on its host's engines.
   const hostOf = new Map(
-    scanTools(path.join(root, 'src', 'tools'), readCategoryIds(root))
+    scanTools(path.join(root, 'src', 'tools'), categoryIds)
       .tools.filter((tool) => tool.preset !== null)
       .map((tool) => [`${tool.category}/${tool.slug}`, tool.preset]),
   );
@@ -140,7 +141,7 @@ export function buildOffline({ outDir, root = ROOT, quiet = false }) {
     build: buildId(outDir),
     offline: OFFLINE_PAGE,
     shell: SHELL_PAGES,
-    misc: MISC_FILES,
+    misc,
     vendor: { version: vendor.version, engines: vendor.engines },
   };
   const template = readFileSync(path.join(root, 'src', 'sw', 'sw.js'), 'utf8');

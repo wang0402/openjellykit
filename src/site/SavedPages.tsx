@@ -1,5 +1,7 @@
 'use client';
 
+import { ToolMark } from '@/ui/ToolMark';
+
 import { RotateCw } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -89,7 +91,7 @@ export function SavedPages() {
                   href={page.path}
                   className="min-w-0 flex-1 truncate px-4 py-3 text-sm font-medium text-ink shade hover:bg-accent-soft focus-visible:-outline-offset-2"
                 >
-                  {label(page)}
+                  <ToolMark id={page.path} size="sm" /> {label(page)}
                 </Link>
               </li>
             ))}

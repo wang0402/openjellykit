@@ -5,6 +5,7 @@
  */
 import { FILE_KINDS, kindsForToken, type AcceptToken } from '@/lib/file-kinds';
 import { toolId } from '@/lib/tool';
+import { toolLabels } from '@/strings/site/workspace';
 import { allTools } from './registry';
 import type { SearchIndexFile } from './search-answer';
 
@@ -37,7 +38,7 @@ export function buildSearchIndex(): SearchIndexFile {
         toolId(tool),
         tool.title,
         tool.description,
-        tool.keywords.join('|'),
+        [...tool.keywords, toolLabels[toolId(tool)]].filter(Boolean).join('|'),
         kindPositions(tool.accepts?.kinds),
         kindPositions(tool.produces?.kinds),
         tool.preset?.of ?? '',

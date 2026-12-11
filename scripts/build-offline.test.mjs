@@ -78,7 +78,7 @@ describe('preparing the export for offline use', () => {
     expect(pages).toBe(6);
     expect(config.shell).toEqual(SHELL_PAGES);
     expect(config.offline).toBe(OFFLINE_PAGE);
-    expect(config.misc).toEqual(MISC_FILES);
+    expect(config.misc).toEqual([...MISC_FILES, '/tool-marks/pdf.svg']);
     expect(config.vendor.engines.pdfjs.required).toEqual([
       '/vendor/pdfjs/cmaps/a.bcmap',
       '/vendor/pdfjs/pdf.worker.min.mjs',

@@ -1,5 +1,7 @@
 'use client';
 
+import { ToolMark } from '@/ui/ToolMark';
+
 import {
   BookOpen,
   Box,
@@ -43,7 +45,6 @@ import {
   type MouseEvent,
   type RefObject,
 } from 'react';
-import { categoryHues } from '@/content/categories';
 import { synonymGroups } from '@/content/synonyms';
 import { cx } from '@/lib/cx';
 import { kindById, type FileFamily } from '@/lib/file-kinds';
@@ -58,7 +59,6 @@ import { Button, IconButton } from '@/ui/Button';
 import { Kbd, Spinner } from '@/ui/primitives';
 import { useStore } from '@/ui/store-hooks';
 import { ANSWER_DETAIL_CLASS, answerRowClass, answerTitleClass } from './answer-row';
-import { hueOf } from './category-hues';
 import { deliverText, toolOnPage } from './file-delivery';
 import { FILE_ANSWER_EVENT, FILE_TRAY_ID, HOME_SEARCH_ID } from './file-entry-ids';
 import { readPendingFacts } from './file-facts-queue';
@@ -193,11 +193,7 @@ function ToolRow({ tool, href, reason, rank, first, oversize, onChoose }: RowPro
           'flex-1 rounded-r-none border-r-0 focus-visible:-outline-offset-2',
         )}
       >
-        <span
-          aria-hidden="true"
-          style={{ '--hue': hueOf(categoryHues, tool.id) } as CSSProperties}
-          className="cat-dot size-2 shrink-0 rounded-full"
-        />
+        <ToolMark id={tool.id} size="sm" />
         <span className="min-w-0 flex-1">
           <span className={answerTitleClass(level)}>{tool.action}</span>
           <span className={cx(ANSWER_DETAIL_CLASS, 'sm:truncate')}>
@@ -1023,7 +1019,9 @@ export default function FileLauncher({ inline = false }: { inline?: boolean }) {
                       >
                         <p className="min-w-0 flex-1 basis-56 py-1 text-sm font-medium text-ink">
                           {entry.tool.action}{' '}
-                          <span className="font-normal text-ink-soft">· {entry.tool.title}</span>
+                          <span className="font-normal text-ink-soft">
+                            <ToolMark id={entry.tool.id} size="xs" /> {entry.tool.title}
+                          </span>
                         </p>
                         <p className="flex flex-wrap gap-x-4 text-[13px] font-medium">
                           {entry.blocked?.fix ? (

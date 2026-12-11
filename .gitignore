@@ -7,6 +7,7 @@ next-env.d.ts
 # Generated on every dev/build/test/lint/typecheck run. Never commit these:
 # keeping them out of git is what lets tool branches merge without conflicts.
 src/generated/
+public/tool-marks/
 public/vendor/
 public/notices/
 # The error-reporting chunk (scripts/build-reporter.mjs), in builds that report errors.

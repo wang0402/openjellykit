@@ -53,6 +53,7 @@ import {
   type ShareOutcome,
 } from '@/lib/share';
 import { byteLength } from '@/lib/text';
+import { ToolMark } from './ToolMark';
 import { toolPath } from '@/lib/tool-path';
 import { s as actionStrings } from '@/strings/ui/actions';
 import { s } from '@/strings/ui/result';
@@ -1236,6 +1237,7 @@ export function ResultBar({
               onClick={(event) => onNext?.(tool, event)}
               className={buttonClass('secondary', 'md', 'max-sm:h-11 pointer-coarse:h-11')}
             >
+              <ToolMark id={tool.id} size="xs" />
               {tool.action}
               <ArrowRight aria-hidden="true" className="size-3.5" />
             </a>

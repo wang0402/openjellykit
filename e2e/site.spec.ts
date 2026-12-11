@@ -137,9 +137,7 @@ test.describe('indexing', () => {
     expect(sitemap).toContain('/pdf/');
   });
 
-  test('the home page carries rich structured data, visible FAQ and working ?q= search', async ({
-    page,
-  }) => {
+  test('the home page carries rich structured data and working ?q= search', async ({ page }) => {
     await page.goto('/');
     const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
     const types = blocks.flatMap((text) => {
@@ -148,7 +146,7 @@ test.describe('indexing', () => {
       return nodes.map((entry) => entry['@type']);
     });
     expect(types).toEqual(
-      expect.arrayContaining(['Organization', 'WebSite', 'WebApplication', 'ItemList', 'FAQPage']),
+      expect.arrayContaining(['Organization', 'WebSite', 'WebApplication', 'ItemList']),
     );
 
     // SearchAction target /?q=... pre-populates and opens results.

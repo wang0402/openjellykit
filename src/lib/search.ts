@@ -133,7 +133,8 @@ export function normalise(text: string): string {
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/(\p{Script=Han}+)(?=[a-z0-9])|([a-z0-9]+)(?=\p{Script=Han})/gu, '$& ')
+    .replace(/[^a-z0-9\p{Script=Han}]+/gu, ' ')
     .trim();
 }
 

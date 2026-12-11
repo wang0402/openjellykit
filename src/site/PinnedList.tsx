@@ -1,5 +1,7 @@
 'use client';
 
+import { ToolMark } from '@/ui/ToolMark';
+
 import { History, Star, X } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { toolPath } from '@/lib/tool-path';
@@ -79,7 +81,7 @@ export function PinnedList({ kind, hues }: { kind: 'favorites' | 'recents'; hues
                 className="flex min-w-0 flex-1 flex-col gap-1 px-4 py-3.5 shade hover:bg-accent-soft focus-visible:-outline-offset-2"
               >
                 <span className="flex items-center gap-2">
-                  <span aria-hidden="true" className="cat-dot size-2 shrink-0 rounded-full" />
+                  <ToolMark id={item.id} size="sm" />
                   <span className="truncate text-sm font-semibold text-ink">
                     {doc?.title ?? item.title}
                   </span>

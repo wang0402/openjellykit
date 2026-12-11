@@ -18,7 +18,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "gen": "node scripts/generate-registry.mjs && node scripts/generate-licenses.mjs --quiet && node scripts/build-reporter.mjs --quiet",
+    "gen": "node scripts/generate-registry.mjs && node scripts/generate-tool-marks.mjs && node scripts/generate-licenses.mjs --quiet && node scripts/build-reporter.mjs --quiet",
     "licenses:check": "node scripts/generate-licenses.mjs --check",
     "vendor": "node scripts/copy-vendor.mjs",
     "prep": "pnpm gen && node scripts/copy-vendor.mjs",

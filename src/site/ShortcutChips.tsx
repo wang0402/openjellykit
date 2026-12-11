@@ -1,6 +1,7 @@
 import { cx } from '@/lib/cx';
 import type { ResolvedTool } from '@/lib/tool';
 import { toolPath } from '@/lib/tool-path';
+import { ToolMark } from '@/ui/ToolMark';
 import { Link } from './Link';
 
 export type ShortcutChip = Pick<ResolvedTool, 'slug' | 'category' | 'title'>;
@@ -25,6 +26,7 @@ export function ShortcutChips({
             href={toolPath(tool)}
             className="inline-flex min-h-8 max-w-full press items-center rounded-md border border-line bg-canvas px-2.5 py-1 text-[13px] leading-snug text-ink-soft hover:border-line-strong hover:bg-accent-soft hover:text-ink"
           >
+            <ToolMark id={tool.category + '/' + tool.slug} size="xs" />
             {tool.title}
           </Link>
         </li>
