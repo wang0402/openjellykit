@@ -120,11 +120,14 @@ test('resizes by dragging a corner and moves with the arrow keys', async ({ page
   await give(page, 'photo.png', makePng(400, 300));
 
   const stage = page.locator('[data-crop-stage]');
-  await stage.scrollIntoViewIfNeeded();
+  const handle = stage.locator('[data-crop-handle="se"] > span').first();
+  await handle.evaluate((element) =>
+    element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+  );
+  await handle.hover();
   const box = await stage.boundingBox();
   if (!box) throw new Error('the stage has no box');
   // From the bottom right corner to the middle of the picture.
-  await page.mouse.move(box.x + box.width, box.y + box.height);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.75, box.y + box.height * 0.75, { steps: 4 });
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });

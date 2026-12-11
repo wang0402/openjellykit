@@ -39,6 +39,8 @@ export function preloadResultBar(): void {
 
 /** The first signs that a person is at the page: a pointer, a touch, a key, a scroll. */
 const SIGNS_OF_A_PERSON = [
+  'click',
+  'change',
   'pointermove',
   'pointerdown',
   'touchstart',
@@ -57,12 +59,20 @@ let personSeen = false;
 let watching = false;
 const waiting = new Set<() => void>();
 
-function onSign() {
+function onSign(event: Event) {
+  // Keep the button under the pointer until its first click has been delivered.
+  const standing =
+    event.target instanceof Element && event.target.closest('[data-result-standing]');
+  if (standing && event.type !== 'click') return;
   personSeen = true;
   watching = false;
   for (const type of SIGNS_OF_A_PERSON) document.removeEventListener(type, onSign, true);
-  for (const tell of [...waiting]) tell();
-  waiting.clear();
+  const notify = () => {
+    for (const tell of [...waiting]) tell();
+    waiting.clear();
+  };
+  if (standing) window.setTimeout(notify, 0);
+  else notify();
 }
 
 /** Calls back at the first sign of a person. Returns how to stop waiting. */
